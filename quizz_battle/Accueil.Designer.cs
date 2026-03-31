@@ -49,6 +49,7 @@
             BoutonFacile = new Button();
             BoutonDifficile = new Button();
             button1 = new Button();
+            label = new Label();
             groupBoxStats.SuspendLayout();
             groupBoxStatsJ2.SuspendLayout();
             groupBoxStatsJ1.SuspendLayout();
@@ -70,7 +71,7 @@
             groupBoxStats.Controls.Add(groupBoxStatsJ2);
             groupBoxStats.Controls.Add(groupBoxStatsJ1);
             groupBoxStats.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
-            groupBoxStats.Location = new Point(0, 96);
+            groupBoxStats.Location = new Point(11, 96);
             groupBoxStats.Name = "groupBoxStats";
             groupBoxStats.Size = new Size(352, 515);
             groupBoxStats.TabIndex = 4;
@@ -286,11 +287,23 @@
             button1.TabIndex = 6;
             button1.UseVisualStyleBackColor = false;
             // 
+            // label
+            // 
+            label.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label.Location = new Point(0, 9);
+            label.Name = "label";
+            label.Size = new Size(734, 74);
+            label.TabIndex = 7;
+            label.Text = "Selection des thèmes";
+            label.TextAlign = ContentAlignment.MiddleCenter;
+            label.Visible = false;
+            // 
             // Accueil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(734, 711);
+            Controls.Add(label);
             Controls.Add(button1);
             Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
@@ -331,5 +344,6 @@
         private Label nbVictoireJ1;
         private Label PseudoJ1;
         private Button button1;
+        private Label label;
     }
 }
