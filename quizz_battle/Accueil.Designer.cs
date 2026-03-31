@@ -29,8 +29,15 @@
         private void InitializeComponent()
         {
             label1 = new Label();
-            groupBoxStatsJ1 = new GroupBox();
+            groupBoxStats = new GroupBox();
             groupBox1 = new GroupBox();
+            BoutonMoyen = new Button();
+            BoutonFacile = new Button();
+            BoutonDifficile = new Button();
+            groupBoxStatsJ1 = new GroupBox();
+            groupBoxStatsJ2 = new GroupBox();
+            groupBoxStats.SuspendLayout();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -43,43 +50,108 @@
             label1.Text = "Accueil";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // groupBoxStatsJ1
+            // groupBoxStats
             // 
-            groupBoxStatsJ1.Location = new Point(0, 96);
-            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
-            groupBoxStatsJ1.Size = new Size(352, 534);
-            groupBoxStatsJ1.TabIndex = 4;
-            groupBoxStatsJ1.TabStop = false;
-            groupBoxStatsJ1.Text = "groupBox1";
+            groupBoxStats.Controls.Add(groupBoxStatsJ2);
+            groupBoxStats.Controls.Add(groupBoxStatsJ1);
+            groupBoxStats.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBoxStats.Location = new Point(0, 96);
+            groupBoxStats.Name = "groupBoxStats";
+            groupBoxStats.Size = new Size(352, 515);
+            groupBoxStats.TabIndex = 4;
+            groupBoxStats.TabStop = false;
+            groupBoxStats.Text = "Statistiques";
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(BoutonMoyen);
+            groupBox1.Controls.Add(BoutonFacile);
+            groupBox1.Controls.Add(BoutonDifficile);
+            groupBox1.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
             groupBox1.Location = new Point(370, 96);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(352, 534);
+            groupBox1.Size = new Size(352, 515);
             groupBox1.TabIndex = 5;
             groupBox1.TabStop = false;
-            groupBox1.Text = "groupBox1";
+            groupBox1.Text = "Niveau";
+            // 
+            // BoutonMoyen
+            // 
+            BoutonMoyen.BackColor = Color.FromArgb(255, 180, 0);
+            BoutonMoyen.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonMoyen.Location = new Point(6, 194);
+            BoutonMoyen.Name = "BoutonMoyen";
+            BoutonMoyen.Size = new Size(340, 146);
+            BoutonMoyen.TabIndex = 1;
+            BoutonMoyen.Text = "Pr0🛡️";
+            BoutonMoyen.UseVisualStyleBackColor = false;
+            // 
+            // BoutonFacile
+            // 
+            BoutonFacile.BackColor = Color.LightGreen;
+            BoutonFacile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonFacile.Location = new Point(6, 22);
+            BoutonFacile.Name = "BoutonFacile";
+            BoutonFacile.Size = new Size(340, 147);
+            BoutonFacile.TabIndex = 2;
+            BoutonFacile.Text = "noob\U0001f921";
+            BoutonFacile.UseVisualStyleBackColor = false;
+            // 
+            // BoutonDifficile
+            // 
+            BoutonDifficile.BackColor = Color.FromArgb(192, 0, 0);
+            BoutonDifficile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonDifficile.Location = new Point(6, 362);
+            BoutonDifficile.Name = "BoutonDifficile";
+            BoutonDifficile.Size = new Size(340, 147);
+            BoutonDifficile.TabIndex = 0;
+            BoutonDifficile.Text = "🤑H@cK€rz☠️";
+            BoutonDifficile.UseVisualStyleBackColor = false;
+            // 
+            // groupBoxStatsJ1
+            // 
+            groupBoxStatsJ1.Location = new Point(7, 29);
+            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
+            groupBoxStatsJ1.Size = new Size(340, 229);
+            groupBoxStatsJ1.TabIndex = 0;
+            groupBoxStatsJ1.TabStop = false;
+            groupBoxStatsJ1.Text = "Stats J1";
+            // 
+            // groupBoxStatsJ2
+            // 
+            groupBoxStatsJ2.Location = new Point(7, 270);
+            groupBoxStatsJ2.Name = "groupBoxStatsJ2";
+            groupBoxStatsJ2.Size = new Size(340, 233);
+            groupBoxStatsJ2.TabIndex = 1;
+            groupBoxStatsJ2.TabStop = false;
+            groupBoxStatsJ2.Text = "Stats J2";
             // 
             // Accueil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(734, 711);
-            Controls.Add(groupBoxStatsJ1);
+            Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
             Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Accueil";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Accueil";
+            groupBoxStats.ResumeLayout(false);
+            groupBox1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
 
         private Label label1;
-        private GroupBox groupBoxStatsJ1;
+        private GroupBox groupBoxStats;
         private GroupBox groupBox1;
+        private Button BoutonMoyen;
+        private Button BoutonFacile;
+        private Button BoutonDifficile;
+        private GroupBox groupBoxStatsJ1;
+        private GroupBox groupBoxStatsJ2;
     }
 }
