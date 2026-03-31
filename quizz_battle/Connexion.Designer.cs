@@ -60,9 +60,9 @@
             // label1
             // 
             label1.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            label1.Location = new Point(286, 9);
+            label1.Location = new Point(-1, 9);
             label1.Name = "label1";
-            label1.Size = new Size(231, 74);
+            label1.Size = new Size(800, 74);
             label1.TabIndex = 2;
             label1.Text = "Connexion";
             label1.TextAlign = ContentAlignment.MiddleCenter;
