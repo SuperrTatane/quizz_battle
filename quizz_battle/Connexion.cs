@@ -14,5 +14,30 @@ namespace quizz_battle
             this.Hide();
         }
 
+        private void ConnexionJ1_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(ConnexionJ1.Text) &&
+                !string.IsNullOrWhiteSpace(ConnexionJ2.Text))
+            {
+                ConnexionValider.Enabled = true;
+            }
+            else
+            {
+                ConnexionValider.Enabled = false;
+            }
+        }
+
+        private void ConnexionJ2_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(ConnexionJ1.Text) &&
+                !string.IsNullOrWhiteSpace(ConnexionJ2.Text))
+            {
+                ConnexionValider.Enabled = true;
+            }
+            else
+            {
+                ConnexionValider.Enabled = false;
+            }
+        }
     }
 }

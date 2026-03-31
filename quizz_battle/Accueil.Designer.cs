@@ -30,12 +30,12 @@
         {
             label1 = new Label();
             groupBoxStats = new GroupBox();
+            groupBoxStatsJ2 = new GroupBox();
+            groupBoxStatsJ1 = new GroupBox();
             groupBox1 = new GroupBox();
             BoutonMoyen = new Button();
             BoutonFacile = new Button();
             BoutonDifficile = new Button();
-            groupBoxStatsJ1 = new GroupBox();
-            groupBoxStatsJ2 = new GroupBox();
             groupBoxStats.SuspendLayout();
             groupBox1.SuspendLayout();
             SuspendLayout();
@@ -61,6 +61,24 @@
             groupBoxStats.TabIndex = 4;
             groupBoxStats.TabStop = false;
             groupBoxStats.Text = "Statistiques";
+            // 
+            // groupBoxStatsJ2
+            // 
+            groupBoxStatsJ2.Location = new Point(7, 270);
+            groupBoxStatsJ2.Name = "groupBoxStatsJ2";
+            groupBoxStatsJ2.Size = new Size(340, 233);
+            groupBoxStatsJ2.TabIndex = 1;
+            groupBoxStatsJ2.TabStop = false;
+            groupBoxStatsJ2.Text = "Stats J2";
+            // 
+            // groupBoxStatsJ1
+            // 
+            groupBoxStatsJ1.Location = new Point(7, 29);
+            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
+            groupBoxStatsJ1.Size = new Size(340, 229);
+            groupBoxStatsJ1.TabIndex = 0;
+            groupBoxStatsJ1.TabStop = false;
+            groupBoxStatsJ1.Text = "Stats J1";
             // 
             // groupBox1
             // 
@@ -107,24 +125,6 @@
             BoutonDifficile.TabIndex = 0;
             BoutonDifficile.Text = "🤑H@cK€rz☠️";
             BoutonDifficile.UseVisualStyleBackColor = false;
-            // 
-            // groupBoxStatsJ1
-            // 
-            groupBoxStatsJ1.Location = new Point(7, 29);
-            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
-            groupBoxStatsJ1.Size = new Size(340, 229);
-            groupBoxStatsJ1.TabIndex = 0;
-            groupBoxStatsJ1.TabStop = false;
-            groupBoxStatsJ1.Text = "Stats J1";
-            // 
-            // groupBoxStatsJ2
-            // 
-            groupBoxStatsJ2.Location = new Point(7, 270);
-            groupBoxStatsJ2.Name = "groupBoxStatsJ2";
-            groupBoxStatsJ2.Size = new Size(340, 233);
-            groupBoxStatsJ2.TabIndex = 1;
-            groupBoxStatsJ2.TabStop = false;
-            groupBoxStatsJ2.Text = "Stats J2";
             // 
             // Accueil
             // 
