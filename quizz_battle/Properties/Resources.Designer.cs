@@ -63,9 +63,39 @@ namespace quizz_battle.Properties {
         /// <summary>
         ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap btnQuitter {
+            get {
+                object obj = ResourceManager.GetObject("btnQuitter", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap fond_gris {
             get {
                 object obj = ResourceManager.GetObject("fond_gris", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap main_tenant_trophee_coupe_du_vainqueur {
+            get {
+                object obj = ResourceManager.GetObject("main-tenant-trophee-coupe-du-vainqueur", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap QuitterRaph {
+            get {
+                object obj = ResourceManager.GetObject("QuitterRaph", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
