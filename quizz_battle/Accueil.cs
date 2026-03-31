@@ -15,7 +15,5 @@ namespace quizz_battle
             InitializeComponent();
         }
 
-
-
     }
 }

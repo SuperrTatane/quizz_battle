@@ -39,6 +39,7 @@
             // 
             // ConnexionValider
             // 
+            ConnexionValider.Enabled = false;
             ConnexionValider.Font = new Font("Gill Sans Ultra Bold", 16F, FontStyle.Italic);
             ConnexionValider.Location = new Point(103, 233);
             ConnexionValider.Margin = new Padding(3, 2, 3, 2);
@@ -57,6 +58,7 @@
             ConnexionJ1.PlaceholderText = "           Ex : Victor";
             ConnexionJ1.Size = new Size(231, 27);
             ConnexionJ1.TabIndex = 1;
+            ConnexionJ1.TextChanged += ConnexionJ1_TextChanged;
             // 
             // label1
             // 
@@ -76,6 +78,7 @@
             ConnexionJ2.PlaceholderText = "           Ex : Jean";
             ConnexionJ2.Size = new Size(231, 27);
             ConnexionJ2.TabIndex = 4;
+            ConnexionJ2.TextChanged += ConnexionJ2_TextChanged;
             // 
             // label2
             // 
