@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/Classe/">
+    <File Path="joueur.cs" />
+    <File Path="partie.cs" />
+    <File Path="question.cs" />
+    <File Path="reponse.cs" />
+    <File Path="theme.cs" />
+  </Folder>
   <Folder Name="/Éléments de solution/" />
   <Project Path="quizz_battle/quizz_battle.csproj" />
 </Solution>
