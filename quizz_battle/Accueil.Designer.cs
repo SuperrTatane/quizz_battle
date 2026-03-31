@@ -30,13 +30,28 @@
         {
             label1 = new Label();
             groupBoxStats = new GroupBox();
+            groupBoxStatsJ2 = new GroupBox();
+            nbDefaiteJ2 = new Label();
+            nbVictoireJ2 = new Label();
+            PseudoJ2 = new Label();
+            label8 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            groupBoxStatsJ1 = new GroupBox();
+            nbDefaiteJ1 = new Label();
+            nbVictoireJ1 = new Label();
+            PseudoJ1 = new Label();
+            label4 = new Label();
+            label3 = new Label();
+            label2 = new Label();
             groupBox1 = new GroupBox();
             BoutonMoyen = new Button();
             BoutonFacile = new Button();
             BoutonDifficile = new Button();
-            groupBoxStatsJ1 = new GroupBox();
-            groupBoxStatsJ2 = new GroupBox();
+            button1 = new Button();
             groupBoxStats.SuspendLayout();
+            groupBoxStatsJ2.SuspendLayout();
+            groupBoxStatsJ1.SuspendLayout();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -61,6 +76,156 @@
             groupBoxStats.TabIndex = 4;
             groupBoxStats.TabStop = false;
             groupBoxStats.Text = "Statistiques";
+            // 
+            // groupBoxStatsJ2
+            // 
+            groupBoxStatsJ2.Controls.Add(nbDefaiteJ2);
+            groupBoxStatsJ2.Controls.Add(nbVictoireJ2);
+            groupBoxStatsJ2.Controls.Add(PseudoJ2);
+            groupBoxStatsJ2.Controls.Add(label8);
+            groupBoxStatsJ2.Controls.Add(label9);
+            groupBoxStatsJ2.Controls.Add(label10);
+            groupBoxStatsJ2.Location = new Point(7, 270);
+            groupBoxStatsJ2.Name = "groupBoxStatsJ2";
+            groupBoxStatsJ2.Size = new Size(340, 233);
+            groupBoxStatsJ2.TabIndex = 1;
+            groupBoxStatsJ2.TabStop = false;
+            groupBoxStatsJ2.Text = "Stats J2";
+            // 
+            // nbDefaiteJ2
+            // 
+            nbDefaiteJ2.AutoSize = true;
+            nbDefaiteJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbDefaiteJ2.Location = new Point(116, 175);
+            nbDefaiteJ2.Name = "nbDefaiteJ2";
+            nbDefaiteJ2.Size = new Size(17, 18);
+            nbDefaiteJ2.TabIndex = 11;
+            nbDefaiteJ2.Text = "///";
+            // 
+            // nbVictoireJ2
+            // 
+            nbVictoireJ2.AutoSize = true;
+            nbVictoireJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbVictoireJ2.Location = new Point(116, 109);
+            nbVictoireJ2.Name = "nbVictoireJ2";
+            nbVictoireJ2.Size = new Size(20, 18);
+            nbVictoireJ2.TabIndex = 10;
+            nbVictoireJ2.Text = "////";
+            // 
+            // PseudoJ2
+            // 
+            PseudoJ2.AutoSize = true;
+            PseudoJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            PseudoJ2.Location = new Point(116, 52);
+            PseudoJ2.Name = "PseudoJ2";
+            PseudoJ2.Size = new Size(17, 18);
+            PseudoJ2.TabIndex = 9;
+            PseudoJ2.Text = "///";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label8.Location = new Point(9, 175);
+            label8.Name = "label8";
+            label8.Size = new Size(77, 18);
+            label8.TabIndex = 8;
+            label8.Text = "Défaite(s)";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label9.Location = new Point(6, 109);
+            label9.Name = "label9";
+            label9.Size = new Size(80, 18);
+            label9.TabIndex = 7;
+            label9.Text = "Victoire(s)";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label10.Location = new Point(28, 52);
+            label10.Name = "label10";
+            label10.Size = new Size(58, 18);
+            label10.TabIndex = 6;
+            label10.Text = "Pseudo";
+            // 
+            // groupBoxStatsJ1
+            // 
+            groupBoxStatsJ1.Controls.Add(nbDefaiteJ1);
+            groupBoxStatsJ1.Controls.Add(nbVictoireJ1);
+            groupBoxStatsJ1.Controls.Add(PseudoJ1);
+            groupBoxStatsJ1.Controls.Add(label4);
+            groupBoxStatsJ1.Controls.Add(label3);
+            groupBoxStatsJ1.Controls.Add(label2);
+            groupBoxStatsJ1.Location = new Point(7, 29);
+            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
+            groupBoxStatsJ1.Size = new Size(340, 229);
+            groupBoxStatsJ1.TabIndex = 0;
+            groupBoxStatsJ1.TabStop = false;
+            groupBoxStatsJ1.Text = "Stats J1";
+            // 
+            // nbDefaiteJ1
+            // 
+            nbDefaiteJ1.AutoSize = true;
+            nbDefaiteJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbDefaiteJ1.Location = new Point(116, 165);
+            nbDefaiteJ1.Name = "nbDefaiteJ1";
+            nbDefaiteJ1.Size = new Size(17, 18);
+            nbDefaiteJ1.TabIndex = 5;
+            nbDefaiteJ1.Text = "///";
+            // 
+            // nbVictoireJ1
+            // 
+            nbVictoireJ1.AutoSize = true;
+            nbVictoireJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbVictoireJ1.Location = new Point(116, 99);
+            nbVictoireJ1.Name = "nbVictoireJ1";
+            nbVictoireJ1.Size = new Size(20, 18);
+            nbVictoireJ1.TabIndex = 4;
+            nbVictoireJ1.Text = "////";
+            // 
+            // PseudoJ1
+            // 
+            PseudoJ1.AutoSize = true;
+            PseudoJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            PseudoJ1.Location = new Point(116, 42);
+            PseudoJ1.Name = "PseudoJ1";
+            PseudoJ1.Size = new Size(17, 18);
+            PseudoJ1.TabIndex = 3;
+            PseudoJ1.Text = "///";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label4.Location = new Point(9, 165);
+            label4.Name = "label4";
+            label4.Size = new Size(77, 18);
+            label4.TabIndex = 2;
+            label4.Text = "Défaite(s)";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label3.Location = new Point(6, 99);
+            label3.Name = "label3";
+            label3.Size = new Size(80, 18);
+            label3.TabIndex = 1;
+            label3.Text = "Victoire(s)";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label2.Location = new Point(28, 42);
+            label2.Name = "label2";
+            label2.Size = new Size(58, 18);
+            label2.TabIndex = 0;
+            label2.Text = "Pseudo";
             // 
             // groupBox1
             // 
@@ -108,29 +273,25 @@
             BoutonDifficile.Text = "🤑H@cK€rz☠️";
             BoutonDifficile.UseVisualStyleBackColor = false;
             // 
-            // groupBoxStatsJ1
+            // button1
             // 
-            groupBoxStatsJ1.Location = new Point(7, 29);
-            groupBoxStatsJ1.Name = "groupBoxStatsJ1";
-            groupBoxStatsJ1.Size = new Size(340, 229);
-            groupBoxStatsJ1.TabIndex = 0;
-            groupBoxStatsJ1.TabStop = false;
-            groupBoxStatsJ1.Text = "Stats J1";
-            // 
-            // groupBoxStatsJ2
-            // 
-            groupBoxStatsJ2.Location = new Point(7, 270);
-            groupBoxStatsJ2.Name = "groupBoxStatsJ2";
-            groupBoxStatsJ2.Size = new Size(340, 233);
-            groupBoxStatsJ2.TabIndex = 1;
-            groupBoxStatsJ2.TabStop = false;
-            groupBoxStatsJ2.Text = "Stats J2";
+            button1.BackColor = Color.Transparent;
+            button1.BackgroundImage = Properties.Resources.btnQuitter;
+            button1.BackgroundImageLayout = ImageLayout.Stretch;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Location = new Point(617, 617);
+            button1.Name = "button1";
+            button1.Size = new Size(117, 112);
+            button1.TabIndex = 6;
+            button1.UseVisualStyleBackColor = false;
             // 
             // Accueil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(734, 711);
+            Controls.Add(button1);
             Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
             Controls.Add(label1);
@@ -139,6 +300,10 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Accueil";
             groupBoxStats.ResumeLayout(false);
+            groupBoxStatsJ2.ResumeLayout(false);
+            groupBoxStatsJ2.PerformLayout();
+            groupBoxStatsJ1.ResumeLayout(false);
+            groupBoxStatsJ1.PerformLayout();
             groupBox1.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -153,5 +318,18 @@
         private Button BoutonDifficile;
         private GroupBox groupBoxStatsJ1;
         private GroupBox groupBoxStatsJ2;
+        private Label label4;
+        private Label label3;
+        private Label label2;
+        private Label nbDefaiteJ2;
+        private Label nbVictoireJ2;
+        private Label PseudoJ2;
+        private Label label8;
+        private Label label9;
+        private Label label10;
+        private Label nbDefaiteJ1;
+        private Label nbVictoireJ1;
+        private Label PseudoJ1;
+        private Button button1;
     }
 }
