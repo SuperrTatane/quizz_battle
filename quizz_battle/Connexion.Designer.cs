@@ -34,6 +34,7 @@
             ConnexionJ2 = new TextBox();
             label2 = new Label();
             label3 = new Label();
+            button1 = new Button();
             SuspendLayout();
             // 
             // ConnexionValider
@@ -96,6 +97,20 @@
             label3.Text = "Joueur 2";
             label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // button1
+            // 
+            button1.BackColor = Color.Transparent;
+            button1.BackgroundImage = Properties.Resources.btnQuitter;
+            button1.BackgroundImageLayout = ImageLayout.Stretch;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Location = new Point(670, 9);
+            button1.Name = "button1";
+            button1.Size = new Size(117, 112);
+            button1.TabIndex = 7;
+            button1.UseVisualStyleBackColor = false;
+
+            // 
             // Connexion
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -103,6 +118,7 @@
             BackgroundImageLayout = ImageLayout.Stretch;
             CausesValidation = false;
             ClientSize = new Size(799, 424);
+            Controls.Add(button1);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(ConnexionJ2);
@@ -125,5 +141,6 @@
         private TextBox ConnexionJ2;
         private Label label2;
         private Label label3;
+        private Button button1;
     }
 }
