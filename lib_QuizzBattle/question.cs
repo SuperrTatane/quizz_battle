@@ -68,7 +68,7 @@ namespace lib_QuizzBattle
         /// Obtient ou modifie
         /// la valeur de la proprité duree
         /// </summary>
-        public string Duree
+        public TimeOnly Duree
         {
             get { return duree; }
             set { duree = value; }
