@@ -6,5 +6,12 @@ namespace quizz_battle
         {
             InitializeComponent();
         }
+
+        private void ConnexionValider_Click(object sender, EventArgs e)
+        {
+            Accueil accueil = new Accueil();
+            accueil.Show();
+            this.Hide();
+        }
     }
 }
