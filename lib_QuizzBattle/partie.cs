@@ -1,15 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace lib_QuizzBattle
 {
     /// <summary>
-    /// Classe permettant de gérer les parties
+    /// Classe représentant une partie de QuizzBattle
     /// </summary>
     public class partie
     {
-        #region Propriétés
+        #region Attributs
         private int id;
         private int idJoueur1;
         private int idJoueur2;
@@ -17,15 +15,28 @@ namespace lib_QuizzBattle
         private int vainqueur;
         #endregion
 
-        #region Constructeur
+        #region Constructeurs
+
         /// <summary>
-        /// Création d'une partie
+        /// Constructeur par défaut
         /// </summary>
-        /// <param name="id">ID</param>
-        /// <param name="idJoueur1">ID du joueur 1</param>
-        /// <param name="idJoueur2">ID du joueur 2</param>
-        /// <param name="date">Date & Horaire de la Partie</param>
-        /// <param name="vainqueur">ID du vainqueur de la partie</param>
+        public partie()
+        {
+            id = 0;
+            idJoueur1 = 0;
+            idJoueur2 = 0;
+            date = DateTime.Now;
+            vainqueur = 0;
+        }
+
+        /// <summary>
+        /// Constructeur avec paramètres
+        /// </summary>
+        /// <param name="id">Identifiant de la partie</param>
+        /// <param name="idJoueur1">Identifiant du joueur 1</param>
+        /// <param name="idJoueur2">Identifiant du joueur 2</param>
+        /// <param name="date">Date et heure de la partie</param>
+        /// <param name="vainqueur">Identifiant du vainqueur</param>
         public partie(int id, int idJoueur1, int idJoueur2, DateTime date, int vainqueur)
         {
             this.id = id;
@@ -37,10 +48,10 @@ namespace lib_QuizzBattle
 
         #endregion
 
-        #region Property
+        #region Propriétés
 
         /// <summary>
-        /// Obtient la valeur de la proprité id
+        /// Obtient l'identifiant de la partie
         /// </summary>
         public int Id
         {
@@ -48,8 +59,7 @@ namespace lib_QuizzBattle
         }
 
         /// <summary>
-        /// Obtient ou modifie
-        /// la valeur de la proprité idJoueur1
+        /// Obtient ou modifie l'identifiant du joueur 1
         /// </summary>
         public int IdJoueur1
         {
@@ -58,8 +68,7 @@ namespace lib_QuizzBattle
         }
 
         /// <summary>
-        /// Obtient ou modifie
-        /// la valeur de la proprité idJoueur1
+        /// Obtient ou modifie l'identifiant du joueur 2
         /// </summary>
         public int IdJoueur2
         {
@@ -68,8 +77,7 @@ namespace lib_QuizzBattle
         }
 
         /// <summary>
-        /// Obtient ou modifie
-        /// la valeur de la proprité date
+        /// Obtient ou modifie la date de la partie
         /// </summary>
         public DateTime Date
         {
@@ -78,17 +86,39 @@ namespace lib_QuizzBattle
         }
 
         /// <summary>
-        /// Obtient ou modifie
-        /// la valeur de la proprité vainqueur
+        /// Obtient ou modifie l'identifiant du vainqueur
         /// </summary>
         public int Vainqueur
         {
             get { return vainqueur; }
             set { vainqueur = value; }
         }
+
         #endregion
 
+        #region Méthodes
 
+        /// <summary>
+        /// Retourne une représentation textuelle de la partie
+        /// </summary>
+        public override string ToString()
+        {
+            return $"Partie n°{id} | Joueur1 : {idJoueur1} vs Joueur2 : {idJoueur2} " +
+                   $"| Date : {date:dd/MM/yyyy HH:mm} | Vainqueur : {vainqueur}";
+        }
+
+        /// <summary>
+        /// Vérifie l'égalité entre deux parties
+        /// </summary>
+        public override bool Equals(object obj)
+        {
+            if (obj is partie autre)
+                return id == autre.id;
+            return false;
+        }
+
+        public override int GetHashCode() => id.GetHashCode();
+
+        #endregion
     }
 }
-

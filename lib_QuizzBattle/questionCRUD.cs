@@ -1,10 +1,10 @@
 ﻿using MySql.Data.MySqlClient;
-
+using System.Collections.Generic;
 
 namespace lib_QuizzBattle
 {
     /// <summary>
-    /// Classe permettant de gérer les accès à le base de données
+    /// Classe permettant de gérer les accès à la base de données
     /// concernant les questions
     /// </summary>
     public class QuestionCRUD
@@ -22,23 +22,10 @@ namespace lib_QuizzBattle
 
         #region Gestion de la Connexion
 
-        /// <summary>
-        /// Connexion avec la base
-        /// </summary>
-        /// <returns>vrai si connexion ok faux sinon</returns>
-        private bool QuestionConnexion()
-        {
-            return (laConnexion.OuvrirConnexion());
-        }
+        private bool QuestionConnexion() => laConnexion.OuvrirConnexion();
 
-        /// <summary>
-        /// Déconnexion avec la base
-        /// </summary>
-        /// <returns>vrai si déconnexion ok faux sinon</returns>
-        private bool QuestionDeconnexion()
-        {
-            return (laConnexion.FermerConnexion());
-        }
+        private bool QuestionDeconnexion() => laConnexion.FermerConnexion();
+
         #endregion
 
         #region Requêtes LMD (Manipulation de Données)
@@ -46,26 +33,20 @@ namespace lib_QuizzBattle
         /// <summary>
         /// Ajouter une question dans la base
         /// </summary>
-        /// <param name="unAlbum">question à ajouter</param>
-        /// <param name="resultat"> vrai si ajout effectué, faux sinon</param>
-        /// <param name="codeErreur">code erreur Mysql</param>
         public void AjouterQuestion(question uneQuestion, out bool resultat, out int codeErreur)
         {
             resultat = true;
             codeErreur = 0;
-            int nbLigneAffecter = 0;
             try
             {
                 QuestionConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "INSERT INTO question VALUES (@id," +
-                                         "@libelle, @niveauDifficulte, @duree);";
+                laCommande.CommandText = "INSERT INTO question VALUES (@id, @libelle, @niveauDifficulte, @duree);";
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
                 laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
                 laCommande.Parameters.AddWithValue("@niveauDifficulte", uneQuestion.NiveauDifficulte);
                 laCommande.Parameters.AddWithValue("@duree", uneQuestion.Duree);
-
-                nbLigneAffecter = laCommande.ExecuteNonQuery();
+                laCommande.ExecuteNonQuery();
                 QuestionDeconnexion();
             }
             catch (MySqlException ex)
@@ -75,35 +56,115 @@ namespace lib_QuizzBattle
             }
         }
 
-
         /// <summary>
         /// Supprimer une question dans la base de données
+        /// CORRECTIONS : nom de méthode (SupprimerAlbum → SupprimerQuestion)
+        ///               et nom de colonne (QuestionID → idQuestion)
         /// </summary>
-        /// <param name="uneQuestion">album à supprimer</param>
-        /// <returns>true si suppression ok false sinon</returns>
-        public bool SupprimerAlbum(question uneQuestion)
+        public bool SupprimerQuestion(question uneQuestion)
         {
-            bool rep = true;
-            int nbLigneAffecter = 0;
+            int nbLignes = 0; // CORRECTION : déclaré avant le try pour être accessible après
             try
             {
                 QuestionConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "DELETE FROM question WHERE QuestionID =  @id ;";
+                laCommande.CommandText = "DELETE FROM question WHERE idQuestion = @id;"; // CORRECTION : idQuestion
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
-                nbLigneAffecter = laCommande.ExecuteNonQuery();
+                nbLignes = laCommande.ExecuteNonQuery();
                 QuestionDeconnexion();
             }
             catch (MySqlException)
             {
-                rep = false;
+                return false;
             }
-            if (nbLigneAffecter == 0)
-            {
-                rep = false;
-            }
-            return rep;
+            return nbLignes > 0;
         }
+
+        /// <summary>
+        /// Modifier une question existante dans la base
+        /// </summary>
+        public bool ModifierQuestion(question uneQuestion)
+        {
+            int nbLignes = 0;
+            try
+            {
+                QuestionConnexion();
+                laCommande = laConnexion.getLaConnexion().CreateCommand();
+                laCommande.CommandText = "UPDATE question SET libelle = @libelle, " +
+                                         "niveauDifficulte = @niveau, duree = @duree " +
+                                         "WHERE idQuestion = @id;";
+                laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
+                laCommande.Parameters.AddWithValue("@niveau", uneQuestion.NiveauDifficulte);
+                laCommande.Parameters.AddWithValue("@duree", uneQuestion.Duree);
+                laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
+                nbLignes = laCommande.ExecuteNonQuery();
+                QuestionDeconnexion();
+            }
+            catch (MySqlException)
+            {
+                return false;
+            }
+            return nbLignes > 0;
+        }
+
+        #endregion
+
+        #region Requêtes LID (Interrogation de Données)
+
+        /// <summary>
+        /// Récupérer une question par son identifiant
+        /// </summary>
+        public question GetQuestion(int id)
+        {
+            try
+            {
+                QuestionConnexion();
+                laCommande = laConnexion.getLaConnexion().CreateCommand();
+                laCommande.CommandText = "SELECT * FROM question WHERE idQuestion = @id;";
+                laCommande.Parameters.AddWithValue("@id", id);
+                using var reader = laCommande.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new question(
+                        reader.GetInt32(0),
+                        reader.GetString(1),
+                        reader.GetString(2),
+                        TimeOnly.FromTimeSpan(reader.GetTimeSpan(3))
+                    );
+                }
+            }
+            catch (MySqlException) { }
+            finally { QuestionDeconnexion(); }
+            return null;
+        }
+
+        /// <summary>
+        /// Récupérer toutes les questions de la base
+        /// </summary>
+        public List<question> GetAllQuestions()
+        {
+            var liste = new List<question>();
+            try
+            {
+                QuestionConnexion();
+                laCommande = laConnexion.getLaConnexion().CreateCommand();
+                laCommande.CommandText = "SELECT * FROM question;";
+                using var reader = laCommande.ExecuteReader();
+                while (reader.Read())
+                {
+                    liste.Add(new question(
+                        reader.GetInt32(0),
+                        reader.GetString(1),
+                        reader.GetString(2),
+                        TimeOnly.FromTimeSpan(reader.GetTimeSpan(3))
+                    ));
+                }
+            }
+            catch (MySqlException) { }
+            finally { QuestionDeconnexion(); }
+            return liste;
+        }
+
         #endregion
     }
 }

@@ -114,7 +114,6 @@
             label2.Text = "\"inserer reponse A\"";
             label2.TextAlign = ContentAlignment.MiddleCenter;
             label2.Visible = false;
-            label2.Click += this.label2_Click;
             // 
             // label3
             // 
