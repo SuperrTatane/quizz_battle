@@ -28,6 +28,14 @@
             this.nbPartiesJouees = nbPartiesJouees;
         }
 
+        public joueur(int id, string pseudo)
+        {
+            this.id = id;
+            this.pseudo = pseudo;
+            this.nbVictoires = 0;
+            this.nbPartiesJouees = 0;
+        }
+
         #endregion
 
         #region Property
