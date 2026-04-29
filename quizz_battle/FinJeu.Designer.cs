@@ -62,6 +62,7 @@
             Controls.Add(lblPerdant);
             Controls.Add(VICTOIREJOUEUR);
             DoubleBuffered = true;
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "FinJeu";
             Text = "Victoire";
             ResumeLayout(false);

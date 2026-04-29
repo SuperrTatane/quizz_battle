@@ -26,6 +26,12 @@ namespace quizz_battle
             nbVictoireJ2.Text = joueur2.NbVictoires.ToString();
             nbDefaiteJ1.Text = (joueur1.NbPartiesJouees - joueur1.NbVictoires).ToString();
             nbDefaiteJ2.Text = (joueur2.NbPartiesJouees - joueur2.NbVictoires).ToString();
+            ThemeCRUD themeCRUD = new ThemeCRUD("connexionBdd");
+            List<theme> themes = themeCRUD.GetAllThemes();
+
+            comboBox1.DisplayMember = "Libelle";
+            comboBox1.ValueMember = "Id";
+            comboBox1.DataSource = themes;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -33,9 +39,5 @@ namespace quizz_battle
             Application.Exit();
         }
 
-        private void BoutonFacile_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

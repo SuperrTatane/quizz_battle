@@ -159,6 +159,8 @@
             ReponseA.TextAlign = ContentAlignment.MiddleCenter;
             ReponseA.Visible = false;
             // 
+            // groupBoxRepJ1
+            // 
             groupBoxRepJ1.BackColor = Color.Transparent;
             groupBoxRepJ1.Controls.Add(BoutonDRepJ1);
             groupBoxRepJ1.Controls.Add(BoutonCRepJ1);
@@ -286,6 +288,7 @@
             Controls.Add(groupBoxRepJ1);
             Controls.Add(groupBoxQuestions);
             Controls.Add(label);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Questions";
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             groupBoxQuestions.ResumeLayout(false);

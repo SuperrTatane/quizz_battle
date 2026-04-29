@@ -39,6 +39,7 @@
             // 
             // ConnexionValider
             // 
+            ConnexionValider.BackColor = Color.Transparent;
             ConnexionValider.Enabled = false;
             ConnexionValider.Font = new Font("Gill Sans Ultra Bold", 16F, FontStyle.Italic);
             ConnexionValider.Location = new Point(103, 233);
@@ -47,7 +48,7 @@
             ConnexionValider.Size = new Size(585, 60);
             ConnexionValider.TabIndex = 0;
             ConnexionValider.Text = "Se connecter";
-            ConnexionValider.UseVisualStyleBackColor = true;
+            ConnexionValider.UseVisualStyleBackColor = false;
             ConnexionValider.Click += ConnexionValider_Click;
             // 
             // ConnexionJ1
@@ -62,6 +63,7 @@
             // 
             // label1
             // 
+            label1.BackColor = Color.Transparent;
             label1.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label1.Location = new Point(-1, 9);
             label1.Name = "label1";
@@ -82,7 +84,9 @@
             // 
             // label2
             // 
+            label2.BackColor = Color.Transparent;
             label2.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            label2.ForeColor = SystemColors.ButtonFace;
             label2.Location = new Point(103, 149);
             label2.Name = "label2";
             label2.Size = new Size(220, 20);
@@ -92,7 +96,9 @@
             // 
             // label3
             // 
+            label3.BackColor = Color.Transparent;
             label3.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            label3.ForeColor = SystemColors.ButtonHighlight;
             label3.Location = new Point(457, 149);
             label3.Name = "label3";
             label3.Size = new Size(220, 20);
@@ -118,6 +124,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
             BackgroundImageLayout = ImageLayout.Stretch;
             CausesValidation = false;
             ClientSize = new Size(799, 424);
