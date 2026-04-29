@@ -61,6 +61,7 @@
             // 
             // label
             // 
+            label.BackColor = Color.Transparent;
             label.Font = new Font("Gill Sans Ultra Bold", 22F, FontStyle.Italic);
             label.Location = new Point(0, 8);
             label.Name = "label";
@@ -83,13 +84,16 @@
             // 
             // groupBoxQuestions
             // 
+            groupBoxQuestions.BackColor = Color.Transparent;
             groupBoxQuestions.Controls.Add(nbquestion);
             groupBoxQuestions.Controls.Add(ReponseD);
             groupBoxQuestions.Controls.Add(ReponseC);
             groupBoxQuestions.Controls.Add(ReponseB);
             groupBoxQuestions.Controls.Add(ReponseA);
             groupBoxQuestions.Controls.Add(lblQuestion);
+            groupBoxQuestions.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBoxQuestions.Location = new Point(0, 64);
+            groupBoxQuestions.Margin = new Padding(0);
             groupBoxQuestions.Name = "groupBoxQuestions";
             groupBoxQuestions.Size = new Size(734, 345);
             groupBoxQuestions.TabIndex = 13;
@@ -97,7 +101,9 @@
             // 
             // nbquestion
             // 
-            nbquestion.Location = new Point(306, 311);
+            nbquestion.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic);
+            nbquestion.ForeColor = Color.White;
+            nbquestion.Location = new Point(305, 320);
             nbquestion.Name = "nbquestion";
             nbquestion.Size = new Size(134, 22);
             nbquestion.TabIndex = 17;
@@ -106,8 +112,8 @@
             // 
             // ReponseD
             // 
-            ReponseD.BackColor = Color.FromArgb(128, 128, 255);
-            ReponseD.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ReponseD.BackColor = Color.Purple;
+            ReponseD.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
             ReponseD.Location = new Point(375, 191);
             ReponseD.Name = "ReponseD";
             ReponseD.Size = new Size(347, 120);
@@ -118,8 +124,8 @@
             // 
             // ReponseC
             // 
-            ReponseC.BackColor = Color.FromArgb(128, 255, 128);
-            ReponseC.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ReponseC.BackColor = Color.Fuchsia;
+            ReponseC.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
             ReponseC.Location = new Point(11, 191);
             ReponseC.Name = "ReponseC";
             ReponseC.Size = new Size(347, 120);
@@ -130,8 +136,8 @@
             // 
             // ReponseB
             // 
-            ReponseB.BackColor = Color.FromArgb(255, 192, 128);
-            ReponseB.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ReponseB.BackColor = Color.FromArgb(255, 128, 255);
+            ReponseB.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
             ReponseB.Location = new Point(375, 60);
             ReponseB.Name = "ReponseB";
             ReponseB.Size = new Size(347, 120);
@@ -142,8 +148,8 @@
             // 
             // ReponseA
             // 
-            ReponseA.BackColor = Color.FromArgb(255, 128, 128);
-            ReponseA.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            ReponseA.BackColor = Color.FromArgb(255, 192, 255);
+            ReponseA.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
             ReponseA.ForeColor = Color.Black;
             ReponseA.Location = new Point(11, 60);
             ReponseA.Name = "ReponseA";
@@ -155,10 +161,12 @@
             // 
             // groupBoxRepJ1
             // 
+            groupBoxRepJ1.BackColor = Color.Transparent;
             groupBoxRepJ1.Controls.Add(BoutonDRepJ1);
             groupBoxRepJ1.Controls.Add(BoutonCRepJ1);
             groupBoxRepJ1.Controls.Add(BoutonBRepJ1);
             groupBoxRepJ1.Controls.Add(BoutonARepJ1);
+            groupBoxRepJ1.ForeColor = Color.White;
             groupBoxRepJ1.Location = new Point(10, 431);
             groupBoxRepJ1.Name = "groupBoxRepJ1";
             groupBoxRepJ1.Size = new Size(359, 243);
@@ -168,46 +176,56 @@
             // 
             // BoutonDRepJ1
             // 
+            BoutonDRepJ1.BackColor = Color.Purple;
+            BoutonDRepJ1.ForeColor = Color.Black;
             BoutonDRepJ1.Location = new Point(181, 130);
             BoutonDRepJ1.Name = "BoutonDRepJ1";
             BoutonDRepJ1.Size = new Size(172, 107);
             BoutonDRepJ1.TabIndex = 3;
             BoutonDRepJ1.Text = "D";
-            BoutonDRepJ1.UseVisualStyleBackColor = true;
+            BoutonDRepJ1.UseVisualStyleBackColor = false;
             // 
             // BoutonCRepJ1
             // 
+            BoutonCRepJ1.BackColor = Color.Fuchsia;
+            BoutonCRepJ1.ForeColor = Color.Black;
             BoutonCRepJ1.Location = new Point(6, 130);
             BoutonCRepJ1.Name = "BoutonCRepJ1";
             BoutonCRepJ1.Size = new Size(172, 107);
             BoutonCRepJ1.TabIndex = 2;
             BoutonCRepJ1.Text = "C";
-            BoutonCRepJ1.UseVisualStyleBackColor = true;
+            BoutonCRepJ1.UseVisualStyleBackColor = false;
             // 
             // BoutonBRepJ1
             // 
+            BoutonBRepJ1.BackColor = Color.FromArgb(255, 128, 255);
+            BoutonBRepJ1.ForeColor = Color.Black;
             BoutonBRepJ1.Location = new Point(181, 20);
             BoutonBRepJ1.Name = "BoutonBRepJ1";
             BoutonBRepJ1.Size = new Size(172, 107);
             BoutonBRepJ1.TabIndex = 1;
             BoutonBRepJ1.Text = "B";
-            BoutonBRepJ1.UseVisualStyleBackColor = true;
+            BoutonBRepJ1.UseVisualStyleBackColor = false;
             // 
             // BoutonARepJ1
             // 
+            BoutonARepJ1.BackColor = Color.FromArgb(255, 192, 255);
+            BoutonARepJ1.ForeColor = Color.Black;
             BoutonARepJ1.Location = new Point(6, 20);
             BoutonARepJ1.Name = "BoutonARepJ1";
             BoutonARepJ1.Size = new Size(172, 107);
             BoutonARepJ1.TabIndex = 0;
             BoutonARepJ1.Text = "A";
-            BoutonARepJ1.UseVisualStyleBackColor = true;
+            BoutonARepJ1.UseVisualStyleBackColor = false;
             // 
             // groupBoxRepJ2
             // 
+            groupBoxRepJ2.BackColor = Color.Transparent;
             groupBoxRepJ2.Controls.Add(BoutonDRepJ2);
             groupBoxRepJ2.Controls.Add(BoutonCRepJ2);
             groupBoxRepJ2.Controls.Add(BoutonBRepJ2);
             groupBoxRepJ2.Controls.Add(BoutonARepJ2);
+            groupBoxRepJ2.ForeColor = Color.White;
             groupBoxRepJ2.Location = new Point(375, 432);
             groupBoxRepJ2.Name = "groupBoxRepJ2";
             groupBoxRepJ2.Size = new Size(359, 243);
@@ -217,44 +235,54 @@
             // 
             // BoutonDRepJ2
             // 
+            BoutonDRepJ2.BackColor = Color.Purple;
+            BoutonDRepJ2.ForeColor = Color.Black;
             BoutonDRepJ2.Location = new Point(180, 129);
             BoutonDRepJ2.Name = "BoutonDRepJ2";
             BoutonDRepJ2.Size = new Size(172, 107);
             BoutonDRepJ2.TabIndex = 7;
             BoutonDRepJ2.Text = "D";
-            BoutonDRepJ2.UseVisualStyleBackColor = true;
+            BoutonDRepJ2.UseVisualStyleBackColor = false;
             // 
             // BoutonCRepJ2
             // 
+            BoutonCRepJ2.BackColor = Color.Fuchsia;
+            BoutonCRepJ2.ForeColor = Color.Black;
             BoutonCRepJ2.Location = new Point(5, 129);
             BoutonCRepJ2.Name = "BoutonCRepJ2";
             BoutonCRepJ2.Size = new Size(172, 107);
             BoutonCRepJ2.TabIndex = 6;
             BoutonCRepJ2.Text = "C";
-            BoutonCRepJ2.UseVisualStyleBackColor = true;
+            BoutonCRepJ2.UseVisualStyleBackColor = false;
             // 
             // BoutonBRepJ2
             // 
+            BoutonBRepJ2.BackColor = Color.FromArgb(255, 128, 255);
+            BoutonBRepJ2.ForeColor = Color.Black;
             BoutonBRepJ2.Location = new Point(180, 19);
             BoutonBRepJ2.Name = "BoutonBRepJ2";
             BoutonBRepJ2.Size = new Size(172, 107);
             BoutonBRepJ2.TabIndex = 5;
             BoutonBRepJ2.Text = "B";
-            BoutonBRepJ2.UseVisualStyleBackColor = true;
+            BoutonBRepJ2.UseVisualStyleBackColor = false;
             // 
             // BoutonARepJ2
             // 
+            BoutonARepJ2.BackColor = Color.FromArgb(255, 192, 255);
+            BoutonARepJ2.ForeColor = Color.Black;
             BoutonARepJ2.Location = new Point(5, 19);
             BoutonARepJ2.Name = "BoutonARepJ2";
             BoutonARepJ2.Size = new Size(172, 107);
             BoutonARepJ2.TabIndex = 4;
             BoutonARepJ2.Text = "A";
-            BoutonARepJ2.UseVisualStyleBackColor = true;
+            BoutonARepJ2.UseVisualStyleBackColor = false;
             // 
             // Questions
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(734, 711);
             Controls.Add(groupBoxRepJ2);
             Controls.Add(groupBoxRepJ1);
