@@ -1,14 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
+using System.Configuration;
 using MySql.Data.MySqlClient;
 
 namespace lib_QuizzBattle
 {
     /// <summary>
-    /// Classe permettant de gérer les alconnexion à la base asterix 
-    /// 
+    /// Classe permettant de gérer les connexions à la base  
     /// </summary>
     public class ConnexionBattleQuizz
     {
@@ -16,12 +15,13 @@ namespace lib_QuizzBattle
 
         #region Constructeur.s
         /// <summary>
-        /// Mise en place de la connexion à la base de données Asterix
+        /// Mise en place de la connexion à la base de données 
         /// </summary>
-        /// <param name="infoConnexion"></param>
+        /// <param name="infoConnexion">Nom de la clé dans App.config</param>
         public ConnexionBattleQuizz(string infoConnexion)
         {
-            laConnection = new MySqlConnection(infoConnexion);
+            string chaineConnexion = ConfigurationManager.ConnectionStrings[infoConnexion].ConnectionString;
+            laConnection = new MySqlConnection(chaineConnexion);
         }
         #endregion
 
@@ -30,7 +30,6 @@ namespace lib_QuizzBattle
         /// <summary>
         /// Obtenir la connexion en cours
         /// </summary>
-        /// <returns></returns>
         public MySqlConnection getLaConnexion()
         {
             return this.laConnection;
