@@ -127,6 +127,9 @@
   <data name="main-tenant-trophee-coupe-du-vainqueur" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\main-tenant-trophee-coupe-du-vainqueur.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="oil-spill-brick-wall-surface-texture" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\oil-spill-brick-wall-surface-texture.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="QuitterRaph" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\QuitterRaph.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
