@@ -264,6 +264,7 @@
             BoutonFacile.TabIndex = 2;
             BoutonFacile.Text = "noob\U0001f921";
             BoutonFacile.UseVisualStyleBackColor = false;
+            BoutonFacile.Click += BoutonFacile_Click;
             // 
             // BoutonDifficile
             // 
@@ -288,6 +289,7 @@
             button1.Size = new Size(117, 112);
             button1.TabIndex = 6;
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // label
             // 
