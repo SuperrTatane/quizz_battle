@@ -159,39 +159,6 @@
             ReponseA.TextAlign = ContentAlignment.MiddleCenter;
             ReponseA.Visible = false;
             // 
-            // label1
-            // 
-            label1.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(0, 142);
-            label1.Name = "label1";
-            label1.Size = new Size(734, 56);
-            label1.TabIndex = 14;
-            label1.Text = "\"inserer reponse A\"";
-            label1.TextAlign = ContentAlignment.MiddleCenter;
-            label1.Visible = false;
-            // 
-            // label2
-            // 
-            label2.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(0, 209);
-            label2.Name = "label2";
-            label2.Size = new Size(734, 56);
-            label2.TabIndex = 15;
-            label2.Text = "\"inserer reponse A\"";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
-            label2.Visible = false;
-            // 
-            // label3
-            // 
-            label3.Font = new Font("MS Reference Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(0, 276);
-            label3.Name = "label3";
-            label3.Size = new Size(734, 56);
-            label3.TabIndex = 16;
-            label3.Text = "\"inserer reponse A\"";
-            label3.TextAlign = ContentAlignment.MiddleCenter;
-            label3.Visible = false;
-            // 
             groupBoxRepJ1.BackColor = Color.Transparent;
             groupBoxRepJ1.Controls.Add(BoutonDRepJ1);
             groupBoxRepJ1.Controls.Add(BoutonCRepJ1);

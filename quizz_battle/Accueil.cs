@@ -32,5 +32,10 @@ namespace quizz_battle
         {
             Application.Exit();
         }
+
+        private void BoutonFacile_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
