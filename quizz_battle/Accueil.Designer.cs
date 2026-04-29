@@ -68,6 +68,7 @@
             // 
             // groupBoxStats
             // 
+            groupBoxStats.BackColor = Color.Transparent;
             groupBoxStats.Controls.Add(groupBoxStatsJ2);
             groupBoxStats.Controls.Add(groupBoxStatsJ1);
             groupBoxStats.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
@@ -230,6 +231,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.BackColor = Color.Transparent;
             groupBox1.Controls.Add(BoutonMoyen);
             groupBox1.Controls.Add(BoutonFacile);
             groupBox1.Controls.Add(BoutonDifficile);
@@ -243,7 +245,7 @@
             // 
             // BoutonMoyen
             // 
-            BoutonMoyen.BackColor = Color.FromArgb(255, 180, 0);
+            BoutonMoyen.BackColor = Color.Fuchsia;
             BoutonMoyen.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
             BoutonMoyen.Location = new Point(6, 194);
             BoutonMoyen.Name = "BoutonMoyen";
@@ -254,7 +256,7 @@
             // 
             // BoutonFacile
             // 
-            BoutonFacile.BackColor = Color.LightGreen;
+            BoutonFacile.BackColor = Color.FromArgb(255, 128, 255);
             BoutonFacile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
             BoutonFacile.Location = new Point(6, 22);
             BoutonFacile.Name = "BoutonFacile";
@@ -266,7 +268,7 @@
             // 
             // BoutonDifficile
             // 
-            BoutonDifficile.BackColor = Color.FromArgb(192, 0, 0);
+            BoutonDifficile.BackColor = Color.Purple;
             BoutonDifficile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
             BoutonDifficile.Location = new Point(6, 362);
             BoutonDifficile.Name = "BoutonDifficile";
@@ -291,6 +293,7 @@
             // 
             // label
             // 
+            label.BackColor = Color.Transparent;
             label.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label.Location = new Point(0, 9);
             label.Name = "label";
@@ -304,12 +307,15 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(734, 711);
             Controls.Add(label);
             Controls.Add(button1);
             Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
             Controls.Add(label1);
+            ForeColor = SystemColors.ControlText;
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Accueil";
             StartPosition = FormStartPosition.CenterScreen;

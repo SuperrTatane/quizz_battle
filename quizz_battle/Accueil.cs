@@ -28,14 +28,9 @@ namespace quizz_battle
             nbDefaiteJ2.Text = (joueur2.NbPartiesJouees - joueur2.NbVictoires).ToString();
         }
 
-        private void BoutonFacile_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
-            Application.Exit(); 
+            Application.Exit();
         }
     }
 }

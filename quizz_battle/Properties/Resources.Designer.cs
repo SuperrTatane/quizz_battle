@@ -93,6 +93,16 @@ namespace quizz_battle.Properties {
         /// <summary>
         ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap oil_spill_brick_wall_surface_texture {
+            get {
+                object obj = ResourceManager.GetObject("oil-spill-brick-wall-surface-texture", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Recherche une ressource localisée de type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap QuitterRaph {
             get {
                 object obj = ResourceManager.GetObject("QuitterRaph", resourceCulture);
