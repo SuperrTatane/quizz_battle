@@ -72,6 +72,7 @@
             groupBoxStats.Controls.Add(groupBoxStatsJ2);
             groupBoxStats.Controls.Add(groupBoxStatsJ1);
             groupBoxStats.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBoxStats.ForeColor = SystemColors.ButtonHighlight;
             groupBoxStats.Location = new Point(11, 96);
             groupBoxStats.Name = "groupBoxStats";
             groupBoxStats.Size = new Size(352, 515);
@@ -87,6 +88,7 @@
             groupBoxStatsJ2.Controls.Add(label8);
             groupBoxStatsJ2.Controls.Add(label9);
             groupBoxStatsJ2.Controls.Add(label10);
+            groupBoxStatsJ2.ForeColor = SystemColors.ButtonHighlight;
             groupBoxStatsJ2.Location = new Point(7, 270);
             groupBoxStatsJ2.Name = "groupBoxStatsJ2";
             groupBoxStatsJ2.Size = new Size(340, 233);
@@ -162,6 +164,7 @@
             groupBoxStatsJ1.Controls.Add(label4);
             groupBoxStatsJ1.Controls.Add(label3);
             groupBoxStatsJ1.Controls.Add(label2);
+            groupBoxStatsJ1.ForeColor = SystemColors.ButtonHighlight;
             groupBoxStatsJ1.Location = new Point(7, 29);
             groupBoxStatsJ1.Name = "groupBoxStatsJ1";
             groupBoxStatsJ1.Size = new Size(340, 229);
@@ -236,6 +239,7 @@
             groupBox1.Controls.Add(BoutonFacile);
             groupBox1.Controls.Add(BoutonDifficile);
             groupBox1.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBox1.ForeColor = SystemColors.ButtonHighlight;
             groupBox1.Location = new Point(370, 96);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(352, 515);
@@ -247,6 +251,7 @@
             // 
             BoutonMoyen.BackColor = Color.Fuchsia;
             BoutonMoyen.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonMoyen.ForeColor = SystemColors.ButtonHighlight;
             BoutonMoyen.Location = new Point(6, 194);
             BoutonMoyen.Name = "BoutonMoyen";
             BoutonMoyen.Size = new Size(340, 146);
@@ -258,18 +263,19 @@
             // 
             BoutonFacile.BackColor = Color.FromArgb(255, 128, 255);
             BoutonFacile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonFacile.ForeColor = SystemColors.ButtonHighlight;
             BoutonFacile.Location = new Point(6, 22);
             BoutonFacile.Name = "BoutonFacile";
             BoutonFacile.Size = new Size(340, 147);
             BoutonFacile.TabIndex = 2;
             BoutonFacile.Text = "noob\U0001f921";
             BoutonFacile.UseVisualStyleBackColor = false;
-            BoutonFacile.Click += BoutonFacile_Click;
             // 
             // BoutonDifficile
             // 
             BoutonDifficile.BackColor = Color.Purple;
             BoutonDifficile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonDifficile.ForeColor = SystemColors.ButtonHighlight;
             BoutonDifficile.Location = new Point(6, 362);
             BoutonDifficile.Name = "BoutonDifficile";
             BoutonDifficile.Size = new Size(340, 147);
@@ -295,6 +301,7 @@
             // 
             label.BackColor = Color.Transparent;
             label.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label.ForeColor = SystemColors.ActiveCaptionText;
             label.Location = new Point(0, 9);
             label.Name = "label";
             label.Size = new Size(734, 74);
