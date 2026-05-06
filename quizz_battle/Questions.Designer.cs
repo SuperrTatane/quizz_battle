@@ -158,6 +158,7 @@
             ReponseA.Text = "\"inserer reponse A\"";
             ReponseA.TextAlign = ContentAlignment.MiddleCenter;
             ReponseA.Visible = false;
+            ReponseA.Click += ReponseA_Click;
             // 
             // groupBoxRepJ1
             // 

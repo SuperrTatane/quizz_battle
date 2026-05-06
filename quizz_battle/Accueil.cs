@@ -39,5 +39,53 @@ namespace quizz_battle
             Application.Exit();
         }
 
+        private void BoutonFacile_Click(object sender, EventArgs e)
+        {
+            if (comboBox1.SelectedIndex != -1)
+            {
+                String theme = comboBox1.SelectedIndex.ToString();
+                String difficulte = "F";
+                Questions question = new Questions(theme, difficulte);
+                question.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Veuillez choisir un thème");
+            }
+            
+        }
+
+        private void BoutonMoyen_Click(object sender, EventArgs e)
+        {
+            if (comboBox1.SelectedIndex != -1)
+            {
+                String theme = comboBox1.SelectedIndex.ToString();
+                String difficulte = "M";
+                Questions question = new Questions(theme, difficulte);
+                question.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Veuillez choisir un thème");
+            }
+        }
+
+        private void BoutonDifficile_Click(object sender, EventArgs e)
+        {
+            if (comboBox1.SelectedIndex != -1)
+            {
+                String theme = comboBox1.SelectedIndex.ToString();
+                String difficulte = "D";
+                Questions question = new Questions(theme, difficulte);
+                question.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Veuillez choisir un thème");
+            }
+        }
     }
 }
