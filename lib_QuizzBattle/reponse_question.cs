@@ -64,24 +64,11 @@
         /// <summary>
         /// Retourne une représentation textuelle de l'objet
         /// </summary>
-        public override string ToString()
+        public string ToString()
         {
             return $"Question n°{idQuestion} | Réponse n°{idReponse} | " +
                    $"Bonne réponse : {(bonneReponse ? "Oui" : "Non")}";
         }
-
-        /// <summary>
-        /// Vérifie l'égalité entre deux response_question
-        /// </summary>
-        public override bool Equals(object obj)
-        {
-            if (obj is response_question autre)
-                return idQuestion == autre.idQuestion && idReponse == autre.idReponse;
-            return false;
-        }
-
-        public override int GetHashCode() => HashCode.Combine(idQuestion, idReponse);
-
         #endregion
     }
 }

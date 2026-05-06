@@ -101,24 +101,11 @@ namespace lib_QuizzBattle
         /// <summary>
         /// Retourne une représentation textuelle de la partie
         /// </summary>
-        public override string ToString()
+        public string ToString()
         {
             return $"Partie n°{id} | Joueur1 : {idJoueur1} vs Joueur2 : {idJoueur2} " +
                    $"| Date : {date:dd/MM/yyyy HH:mm} | Vainqueur : {vainqueur}";
         }
-
-        /// <summary>
-        /// Vérifie l'égalité entre deux parties
-        /// </summary>
-        public override bool Equals(object obj)
-        {
-            if (obj is partie autre)
-                return id == autre.id;
-            return false;
-        }
-
-        public override int GetHashCode() => id.GetHashCode();
-
         #endregion
     }
 }
