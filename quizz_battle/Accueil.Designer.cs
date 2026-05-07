@@ -250,6 +250,7 @@
             BoutonMoyen.TabIndex = 1;
             BoutonMoyen.Text = "Pr0🛡️";
             BoutonMoyen.UseVisualStyleBackColor = false;
+            BoutonMoyen.Click += BoutonMoyen_Click;
             // 
             // BoutonFacile
             // 
@@ -262,6 +263,7 @@
             BoutonFacile.TabIndex = 2;
             BoutonFacile.Text = "noob\U0001f921";
             BoutonFacile.UseVisualStyleBackColor = false;
+            BoutonFacile.Click += BoutonFacile_Click;
             // 
             // BoutonDifficile
             // 
@@ -274,6 +276,7 @@
             BoutonDifficile.TabIndex = 0;
             BoutonDifficile.Text = "🤑H@cK€rz☠️";
             BoutonDifficile.UseVisualStyleBackColor = false;
+            BoutonDifficile.Click += BoutonDifficile_Click;
             // 
             // button1
             // 

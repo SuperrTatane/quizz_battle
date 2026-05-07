@@ -45,7 +45,6 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
                 laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
                 laCommande.Parameters.AddWithValue("@niveauDifficulte", uneQuestion.NiveauDifficulte);
-                laCommande.Parameters.AddWithValue("@duree", uneQuestion.Duree);
                 laCommande.ExecuteNonQuery();
                 QuestionDeconnexion();
             }
@@ -95,7 +94,7 @@ namespace lib_QuizzBattle
                                          "WHERE idQuestion = @id;";
                 laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
                 laCommande.Parameters.AddWithValue("@niveau", uneQuestion.NiveauDifficulte);
-                laCommande.Parameters.AddWithValue("@duree", uneQuestion.Duree);
+
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
                 QuestionDeconnexion();
@@ -112,57 +111,36 @@ namespace lib_QuizzBattle
         #region Requêtes LID (Interrogation de Données)
 
         /// <summary>
-        /// Récupérer une question par son identifiant
+        /// Récupérer une question aléatoire en 
+        /// fonction de la difficulte et du theme
         /// </summary>
-        public question GetQuestion(int id)
+        public question GetQuestionAleatoire(int idTheme, string difficulte)
         {
             try
             {
                 QuestionConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "SELECT * FROM question WHERE idQuestion = @id;";
-                laCommande.Parameters.AddWithValue("@id", id);
+                laCommande.CommandText =
+                    "SELECT q.* FROM question q " +
+                    "INNER JOIN question_theme qt ON q.idQuestion = qt.idQuestion " +
+                    "WHERE qt.idTheme = @idTheme AND q.niveauDifficulte = @difficulte " +
+                    "ORDER BY RAND() LIMIT 1;";
+                laCommande.Parameters.AddWithValue("@idTheme", idTheme);
+                laCommande.Parameters.AddWithValue("@difficulte", difficulte);
                 using var reader = laCommande.ExecuteReader();
                 if (reader.Read())
-                {
                     return new question(
                         reader.GetInt32(0),
                         reader.GetString(1),
-                        reader.GetString(2),
-                        TimeOnly.FromTimeSpan(reader.GetTimeSpan(3))
-                    );
-                }
+                        reader.GetString(2));
             }
-            catch (MySqlException) { }
+            catch (MySqlException ex) 
+            {
+                Console.WriteLine(ex.Message);
+            }
+
             finally { QuestionDeconnexion(); }
             return null;
-        }
-
-        /// <summary>
-        /// Récupérer toutes les questions de la base
-        /// </summary>
-        public List<question> GetAllQuestions()
-        {
-            var liste = new List<question>();
-            try
-            {
-                QuestionConnexion();
-                laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "SELECT * FROM question;";
-                using var reader = laCommande.ExecuteReader();
-                while (reader.Read())
-                {
-                    liste.Add(new question(
-                        reader.GetInt32(0),
-                        reader.GetString(1),
-                        reader.GetString(2),
-                        TimeOnly.FromTimeSpan(reader.GetTimeSpan(3))
-                    ));
-                }
-            }
-            catch (MySqlException) { }
-            finally { QuestionDeconnexion(); }
-            return liste;
         }
 
         #endregion
