@@ -74,13 +74,12 @@
             // lblQuestion
             // 
             lblQuestion.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblQuestion.Location = new Point(6, 11);
+            lblQuestion.Location = new Point(0, -12);
             lblQuestion.Name = "lblQuestion";
-            lblQuestion.Size = new Size(734, 56);
+            lblQuestion.Size = new Size(734, 85);
             lblQuestion.TabIndex = 12;
             lblQuestion.Text = "\"inserer question\"";
             lblQuestion.TextAlign = ContentAlignment.MiddleCenter;
-            lblQuestion.Visible = false;
             // 
             // groupBoxQuestions
             // 
@@ -120,7 +119,6 @@
             ReponseD.TabIndex = 16;
             ReponseD.Text = "\"inserer reponse D\"";
             ReponseD.TextAlign = ContentAlignment.MiddleCenter;
-            ReponseD.Visible = false;
             // 
             // ReponseC
             // 
@@ -132,7 +130,6 @@
             ReponseC.TabIndex = 15;
             ReponseC.Text = "\"inserer reponse C\"";
             ReponseC.TextAlign = ContentAlignment.MiddleCenter;
-            ReponseC.Visible = false;
             // 
             // ReponseB
             // 
@@ -144,7 +141,6 @@
             ReponseB.TabIndex = 14;
             ReponseB.Text = "\"inserer reponse B\"";
             ReponseB.TextAlign = ContentAlignment.MiddleCenter;
-            ReponseB.Visible = false;
             // 
             // ReponseA
             // 
@@ -157,8 +153,6 @@
             ReponseA.TabIndex = 13;
             ReponseA.Text = "\"inserer reponse A\"";
             ReponseA.TextAlign = ContentAlignment.MiddleCenter;
-            ReponseA.Visible = false;
-            ReponseA.Click += ReponseA_Click;
             // 
             // groupBoxRepJ1
             // 
@@ -185,6 +179,7 @@
             BoutonDRepJ1.TabIndex = 3;
             BoutonDRepJ1.Text = "D";
             BoutonDRepJ1.UseVisualStyleBackColor = false;
+            BoutonDRepJ1.Click += BoutonDRepJ1_Click;
             // 
             // BoutonCRepJ1
             // 
@@ -196,6 +191,7 @@
             BoutonCRepJ1.TabIndex = 2;
             BoutonCRepJ1.Text = "C";
             BoutonCRepJ1.UseVisualStyleBackColor = false;
+            BoutonCRepJ1.Click += BoutonCRepJ1_Click;
             // 
             // BoutonBRepJ1
             // 
@@ -207,6 +203,7 @@
             BoutonBRepJ1.TabIndex = 1;
             BoutonBRepJ1.Text = "B";
             BoutonBRepJ1.UseVisualStyleBackColor = false;
+            BoutonBRepJ1.Click += BoutonBRepJ1_Click;
             // 
             // BoutonARepJ1
             // 
@@ -218,6 +215,7 @@
             BoutonARepJ1.TabIndex = 0;
             BoutonARepJ1.Text = "A";
             BoutonARepJ1.UseVisualStyleBackColor = false;
+            BoutonARepJ1.Click += BoutonARepJ1_Click;
             // 
             // groupBoxRepJ2
             // 
@@ -244,6 +242,7 @@
             BoutonDRepJ2.TabIndex = 7;
             BoutonDRepJ2.Text = "D";
             BoutonDRepJ2.UseVisualStyleBackColor = false;
+            BoutonDRepJ2.Click += BoutonDRepJ2_Click;
             // 
             // BoutonCRepJ2
             // 
@@ -255,6 +254,7 @@
             BoutonCRepJ2.TabIndex = 6;
             BoutonCRepJ2.Text = "C";
             BoutonCRepJ2.UseVisualStyleBackColor = false;
+            BoutonCRepJ2.Click += BoutonCRepJ2_Click;
             // 
             // BoutonBRepJ2
             // 
@@ -266,6 +266,7 @@
             BoutonBRepJ2.TabIndex = 5;
             BoutonBRepJ2.Text = "B";
             BoutonBRepJ2.UseVisualStyleBackColor = false;
+            BoutonBRepJ2.Click += BoutonBRepJ2_Click;
             // 
             // BoutonARepJ2
             // 
@@ -277,6 +278,7 @@
             BoutonARepJ2.TabIndex = 4;
             BoutonARepJ2.Text = "A";
             BoutonARepJ2.UseVisualStyleBackColor = false;
+            BoutonARepJ2.Click += BoutonARepJ2_Click;
             // 
             // Questions
             // 

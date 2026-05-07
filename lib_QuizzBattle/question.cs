@@ -13,7 +13,6 @@ namespace lib_QuizzBattle
         private int id;
         private string libelle;
         private string niveauDifficulte;
-        private TimeOnly duree;
         #endregion
 
         #region Constructeur
@@ -23,13 +22,11 @@ namespace lib_QuizzBattle
         /// <param name="id">ID</param>
         /// <param name="libelle">Libelle</param>
         /// <param name="niveauDifficulte">Niveau de Difficulte</param>
-        /// <param name="duree">Duree pour résoudre la question</param>
-        public question(int id, String libelle, String niveauDifficulte, TimeOnly duree)
+        public question(int id, String libelle, String niveauDifficulte)
         {
             this.id = id;
             this.libelle = libelle;
             this.niveauDifficulte = niveauDifficulte;
-            this.duree = duree;
         }
 
         #endregion
@@ -62,16 +59,6 @@ namespace lib_QuizzBattle
         {
             get { return niveauDifficulte; }
             set { niveauDifficulte = value; }
-        }
-
-        /// <summary>
-        /// Obtient ou modifie
-        /// la valeur de la proprité duree
-        /// </summary>
-        public TimeOnly Duree
-        {
-            get { return duree; }
-            set { duree = value; }
         }
 
         #endregion

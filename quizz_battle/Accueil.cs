@@ -43,9 +43,10 @@ namespace quizz_battle
         {
             if (comboBox1.SelectedIndex != -1)
             {
+
                 String theme = comboBox1.SelectedIndex.ToString();
                 String difficulte = "F";
-                Questions question = new Questions(theme, difficulte);
+                Questions question = new Questions(theme, difficulte, joueur1, joueur2);
                 question.Show();
                 this.Hide();
             }
@@ -62,7 +63,7 @@ namespace quizz_battle
             {
                 String theme = comboBox1.SelectedIndex.ToString();
                 String difficulte = "M";
-                Questions question = new Questions(theme, difficulte);
+                Questions question = new Questions(theme, difficulte, joueur1, joueur2);
                 question.Show();
                 this.Hide();
             }
@@ -78,7 +79,7 @@ namespace quizz_battle
             {
                 String theme = comboBox1.SelectedIndex.ToString();
                 String difficulte = "D";
-                Questions question = new Questions(theme, difficulte);
+                Questions question = new Questions(theme, difficulte, joueur1, joueur2);
                 question.Show();
                 this.Hide();
             }
