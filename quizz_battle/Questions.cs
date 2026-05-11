@@ -1,6 +1,7 @@
 ﻿using lib_QuizzBattle;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace quizz_battle
@@ -19,8 +20,6 @@ namespace quizz_battle
         private int _questionsJ1 = 0;
         private int _questionsJ2 = 0;
         private const int NB_QUESTIONS_PAR_JOUEUR = 5;
-        private partie _partie;
-        private PartieCRUD _partieCRUD;
         private List<reponse> _reponsesActuelles;
 
         public Questions(string theme, string difficulte, joueur j1, joueur j2)
@@ -29,12 +28,6 @@ namespace quizz_battle
             this._difficulte = difficulte;
             this._joueur1 = j1;
             this._joueur2 = j2;
-
-            _partieCRUD = new PartieCRUD("connexionBdd");
-            _partie = new partie(0, j1.Id, j2.Id, DateTime.Now, 0);
-            bool resultat;
-            int codeErreur;
-            _partieCRUD.AjouterPartie(_partie, out resultat, out codeErreur);
 
             InitializeComponent();
             this.Load += Questions_Load;
@@ -49,9 +42,8 @@ namespace quizz_battle
         private void MettreAJourAffichage()
         {
             int questionActuelle = _tourJ1 ? _questionsJ1 + 1 : _questionsJ2 + 1;
-            nbquestion.Text = $"{questionActuelle}/NB_QUESTIONS_PAR_JOUEUR";
+            nbquestion.Text = $"Questions : {questionActuelle}/5";
 
-            // Afficher uniquement les boutons du joueur dont c'est le tour
             BoutonARepJ1.Visible = _tourJ1;
             BoutonBRepJ1.Visible = _tourJ1;
             BoutonCRepJ1.Visible = _tourJ1;
@@ -98,7 +90,6 @@ namespace quizz_battle
             ReponseCRUD reponseCRUD = new ReponseCRUD("connexionBdd");
             _reponsesActuelles = reponseCRUD.GetReponsesByQuestion(_questionActuelle.Id);
 
-            // Les réponses s'affichent sur les labels/boutons partagés
             ReponseA.Text = _reponsesActuelles[0].Libelle;
             ReponseB.Text = _reponsesActuelles[1].Libelle;
             ReponseC.Text = _reponsesActuelles[2].Libelle;
@@ -108,28 +99,58 @@ namespace quizz_battle
             _idBonneReponse = rqCRUD.GetIdBonneReponse(_questionActuelle.Id);
         }
 
-        // Quand un joueur clique sur A, B, C ou D on récupère la réponse correspondante
         private void VerifierReponse(int indexReponse)
         {
+            // Désactiver les boutons pendant l'affichage du résultat
+            BoutonARepJ1.Enabled = BoutonBRepJ1.Enabled = BoutonCRepJ1.Enabled = BoutonDRepJ1.Enabled = false;
+            BoutonARepJ2.Enabled = BoutonBRepJ2.Enabled = BoutonCRepJ2.Enabled = BoutonDRepJ2.Enabled = false;
+
             int idReponseChoisie = _reponsesActuelles[indexReponse].Id;
 
             if (idReponseChoisie == _idBonneReponse)
             {
-                MessageBox.Show("Bonne réponse ! +1 point", "✅", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                if (_tourJ1) _scoreJ1++;
-                else _scoreJ2++;
+                lbl_resultat.Text = "✅ Bonne réponse !";
+                lbl_resultat.ForeColor = Color.Lime;
+
+                if (_tourJ1)
+                {
+                    _scoreJ1++;
+                    lbl_rep_j1.Text = $"{_scoreJ1}/5";
+                }
+                else
+                {
+                    _scoreJ2++;
+                    lbl_rep_j2.Text = $"{_scoreJ2}/5";
+                }
             }
             else
             {
-                MessageBox.Show("Mauvaise réponse !", "❌", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                lbl_resultat.Text = "❌ Mauvaise réponse !";
+                lbl_resultat.ForeColor = Color.Red;
             }
 
             if (_tourJ1) _questionsJ1++;
             else _questionsJ2++;
 
-            _tourJ1 = !_tourJ1;
-            MettreAJourAffichage();
-            ChargerQuestion();
+            // Timer 1.5s avant de passer à la suite
+            lbl_resultat.Visible = true;
+            System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+            timer.Interval = 1500;
+            timer.Tick += (s, ev) =>
+            {
+                timer.Stop();
+                timer.Dispose();
+                lbl_resultat.Visible = false;
+
+                // Réactiver les boutons
+                BoutonARepJ1.Enabled = BoutonBRepJ1.Enabled = BoutonCRepJ1.Enabled = BoutonDRepJ1.Enabled = true;
+                BoutonARepJ2.Enabled = BoutonBRepJ2.Enabled = BoutonCRepJ2.Enabled = BoutonDRepJ2.Enabled = true;
+
+                _tourJ1 = !_tourJ1;
+                MettreAJourAffichage();
+                ChargerQuestion();
+            };
+            timer.Start();
         }
 
         private void TerminerPartie()
@@ -153,7 +174,11 @@ namespace quizz_battle
                 idVainqueur = 0;
             }
 
-            _partieCRUD.EnregistrerVainqueur(_partie.Id, idVainqueur);
+            PartieCRUD partieCRUD = new PartieCRUD("connexionBdd");
+            partie laPartie = new partie(0, _joueur1.Id, _joueur2.Id, DateTime.Now, idVainqueur);
+            bool resultat;
+            int codeErreur;
+            partieCRUD.AjouterPartie(laPartie, out resultat, out codeErreur);
 
             JoueurCRUD joueurCRUD = new JoueurCRUD("connexionBdd");
             if (idVainqueur == _joueur1.Id)
@@ -176,18 +201,16 @@ namespace quizz_battle
             this.Close();
         }
 
-        // Boutons J1 — A=0, B=1, C=2, D=3
+        // Boutons J1
         private void BoutonARepJ1_Click(object sender, EventArgs e) => VerifierReponse(0);
         private void BoutonBRepJ1_Click(object sender, EventArgs e) => VerifierReponse(1);
         private void BoutonCRepJ1_Click(object sender, EventArgs e) => VerifierReponse(2);
         private void BoutonDRepJ1_Click(object sender, EventArgs e) => VerifierReponse(3);
 
-        // Boutons J2 — A=0, B=1, C=2, D=3
+        // Boutons J2
         private void BoutonARepJ2_Click(object sender, EventArgs e) => VerifierReponse(0);
         private void BoutonBRepJ2_Click(object sender, EventArgs e) => VerifierReponse(1);
         private void BoutonCRepJ2_Click(object sender, EventArgs e) => VerifierReponse(2);
         private void BoutonDRepJ2_Click(object sender, EventArgs e) => VerifierReponse(3);
-
-
     }
 }
