@@ -98,27 +98,7 @@ namespace lib_QuizzBattle
         #region Requêtes LID
 
         /// <summary>
-        /// Récupérer une réponse par son identifiant
-        /// </summary>
-        public reponse GetReponse(int id)
-        {
-            try
-            {
-                ReponseConnexion();
-                laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "SELECT * FROM reponse WHERE idReponse = @id;";
-                laCommande.Parameters.AddWithValue("@id", id);
-                using var reader = laCommande.ExecuteReader();
-                if (reader.Read())
-                    return new reponse(reader.GetInt32(0), reader.GetString(1));
-            }
-            catch (MySqlException) { }
-            finally { ReponseDeconnexion(); }
-            return null;
-        }
-
-        /// <summary>
-        /// Récupérer toutes les réponses d'une question
+        /// Récupérer les réponses d'une question
         /// </summary>
         public List<reponse> GetReponsesByQuestion(int idQuestion)
         {
@@ -129,34 +109,15 @@ namespace lib_QuizzBattle
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
                 laCommande.CommandText =
                     "SELECT r.idReponse, r.libelle FROM reponse r " +
-                    "INNER JOIN response_question rq ON r.idReponse = rq.idReponse " +
+                    "INNER JOIN reponse_question rq ON r.idReponse = rq.idReponse " +
                     "WHERE rq.idQuestion = @idQuestion;";
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
                 using var reader = laCommande.ExecuteReader();
                 while (reader.Read())
                     liste.Add(new reponse(reader.GetInt32(0), reader.GetString(1)));
             }
-            catch (MySqlException) { }
-            finally { ReponseDeconnexion(); }
-            return liste;
-        }
-
-        /// <summary>
-        /// Récupérer toutes les réponses
-        /// </summary>
-        public List<reponse> GetAllReponses()
-        {
-            var liste = new List<reponse>();
-            try
-            {
-                ReponseConnexion();
-                laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "SELECT * FROM reponse;";
-                using var reader = laCommande.ExecuteReader();
-                while (reader.Read())
-                    liste.Add(new reponse(reader.GetInt32(0), reader.GetString(1)));
+            catch (MySqlException) {
             }
-            catch (MySqlException) { }
             finally { ReponseDeconnexion(); }
             return liste;
         }

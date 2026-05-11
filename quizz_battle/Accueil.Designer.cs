@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
             groupBoxStats = new GroupBox();
             groupBoxStatsJ2 = new GroupBox();
             nbDefaiteJ2 = new Label();
@@ -49,25 +48,15 @@
             BoutonFacile = new Button();
             BoutonDifficile = new Button();
             button1 = new Button();
-            label = new Label();
             groupBoxTheme = new GroupBox();
             comboBox1 = new ComboBox();
+            label = new Label();
             groupBoxStats.SuspendLayout();
             groupBoxStatsJ2.SuspendLayout();
             groupBoxStatsJ1.SuspendLayout();
             groupBox1.SuspendLayout();
             groupBoxTheme.SuspendLayout();
             SuspendLayout();
-            // 
-            // label1
-            // 
-            label1.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            label1.Location = new Point(0, 9);
-            label1.Name = "label1";
-            label1.Size = new Size(734, 74);
-            label1.TabIndex = 3;
-            label1.Text = "Accueil";
-            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // groupBoxStats
             // 
@@ -261,6 +250,7 @@
             BoutonMoyen.TabIndex = 1;
             BoutonMoyen.Text = "Pr0🛡️";
             BoutonMoyen.UseVisualStyleBackColor = false;
+            BoutonMoyen.Click += BoutonMoyen_Click;
             // 
             // BoutonFacile
             // 
@@ -273,6 +263,7 @@
             BoutonFacile.TabIndex = 2;
             BoutonFacile.Text = "noob\U0001f921";
             BoutonFacile.UseVisualStyleBackColor = false;
+            BoutonFacile.Click += BoutonFacile_Click;
             // 
             // BoutonDifficile
             // 
@@ -285,6 +276,7 @@
             BoutonDifficile.TabIndex = 0;
             BoutonDifficile.Text = "🤑H@cK€rz☠️";
             BoutonDifficile.UseVisualStyleBackColor = false;
+            BoutonDifficile.Click += BoutonDifficile_Click;
             // 
             // button1
             // 
@@ -300,6 +292,27 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
+            // groupBoxTheme
+            // 
+            groupBoxTheme.BackColor = Color.Transparent;
+            groupBoxTheme.Controls.Add(comboBox1);
+            groupBoxTheme.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBoxTheme.ForeColor = SystemColors.ButtonHighlight;
+            groupBoxTheme.Location = new Point(370, 96);
+            groupBoxTheme.Name = "groupBoxTheme";
+            groupBoxTheme.Size = new Size(352, 82);
+            groupBoxTheme.TabIndex = 1001;
+            groupBoxTheme.TabStop = false;
+            groupBoxTheme.Text = "Thème";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(9, 30);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(332, 27);
+            comboBox1.TabIndex = 0;
+            // 
             // label
             // 
             label.BackColor = Color.Transparent;
@@ -313,27 +326,6 @@
             label.TextAlign = ContentAlignment.MiddleCenter;
             label.Visible = false;
             // 
-            // groupBoxTheme
-            // 
-            groupBoxTheme.BackColor = Color.Transparent;
-            groupBoxTheme.Controls.Add(comboBox1);
-            groupBoxTheme.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
-            groupBoxTheme.ForeColor = SystemColors.ButtonHighlight;
-            groupBoxTheme.Location = new Point(370, 96);
-            groupBoxTheme.Name = "groupBoxTheme";
-            groupBoxTheme.Size = new Size(352, 82);
-            groupBoxTheme.TabIndex = 1001;
-            groupBoxTheme.TabStop = false;
-            groupBoxTheme.Text = "groupBox2";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(9, 30);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(332, 27);
-            comboBox1.TabIndex = 0;
-            // 
             // Accueil
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -341,12 +333,11 @@
             BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(734, 711);
-            Controls.Add(groupBoxTheme);
             Controls.Add(button1);
+            Controls.Add(groupBoxTheme);
             Controls.Add(label);
             Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
-            Controls.Add(label1);
             ForeColor = SystemColors.ControlText;
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "Accueil";
@@ -363,8 +354,6 @@
         }
 
         #endregion
-
-        private Label label1;
         private GroupBox groupBoxStats;
         private GroupBox groupBox1;
         private Button BoutonMoyen;
@@ -385,8 +374,8 @@
         private Label nbVictoireJ1;
         private Label PseudoJ1;
         private Button button1;
-        private Label label;
         private GroupBox groupBoxTheme;
         private ComboBox comboBox1;
+        private Label label;
     }
 }

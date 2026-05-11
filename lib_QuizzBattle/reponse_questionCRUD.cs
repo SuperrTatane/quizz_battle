@@ -124,29 +124,6 @@ namespace lib_QuizzBattle
         #region Requêtes LID
 
         /// <summary>
-        /// Récupérer toutes les associations réponse/question d'une question
-        /// Retourne une liste de tuples (idQuestion, idReponse, bonneReponse)
-        /// </summary>
-        public List<(int idQuestion, int idReponse, bool bonneReponse)> GetResponsesByQuestion(int idQuestion)
-        {
-            var liste = new List<(int, int, bool)>();
-            try
-            {
-                Connexion();
-                laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText =
-                    "SELECT * FROM reponse_question WHERE idQuestion = @idQuestion;";
-                laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
-                using var reader = laCommande.ExecuteReader();
-                while (reader.Read())
-                    liste.Add((reader.GetInt32(0), reader.GetInt32(1), reader.GetBoolean(2)));
-            }
-            catch (MySqlException) { }
-            finally { Deconnexion(); }
-            return liste;
-        }
-
-        /// <summary>
         /// Récupérer l'id de la bonne réponse d'une question (-1 si non trouvée)
         /// </summary>
         public int GetIdBonneReponse(int idQuestion)

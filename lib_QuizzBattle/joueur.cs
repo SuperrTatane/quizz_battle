@@ -80,17 +80,6 @@
 
         #endregion
 
-        #region Méthodes
-
-        public double RatioVictoire
-        {
-            get
-            {
-                if (nbPartiesJouees == 0) return 0;
-                return (double)nbVictoires / nbPartiesJouees * 100;
-            }
-        }
-        #endregion
 
     }
 }
