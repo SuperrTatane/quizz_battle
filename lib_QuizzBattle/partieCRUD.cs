@@ -75,30 +75,6 @@ namespace lib_QuizzBattle
             return nbLignes > 0;
         }
 
-        /// <summary>
-        /// Enregistrer le vainqueur d'une partie (mise à jour après la fin du jeu)
-        /// </summary>
-        public bool EnregistrerVainqueur(int idPartie, int vainqueur)
-        {
-            int nbLignes = 0;
-            try
-            {
-                PartieConnexion();
-                laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText =
-                    "UPDATE partie SET vainqueur = @vainqueur WHERE idPartie = @idPartie;";
-                laCommande.Parameters.AddWithValue("@vainqueur", vainqueur);
-                laCommande.Parameters.AddWithValue("@idPartie", idPartie);
-                nbLignes = laCommande.ExecuteNonQuery();
-                PartieDeconnexion();
-            }
-            catch (MySqlException)
-            {
-                return false;
-            }
-            return nbLignes > 0;
-        }
-
         #endregion
 
         #region Requêtes LID

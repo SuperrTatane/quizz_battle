@@ -33,6 +33,7 @@
             label = new Label();
             lblQuestion = new Label();
             groupBoxQuestions = new GroupBox();
+            lbl_resultat = new Label();
             nbquestion = new Label();
             ReponseD = new Label();
             ReponseC = new Label();
@@ -49,6 +50,8 @@
             BoutonCRepJ2 = new Button();
             BoutonBRepJ2 = new Button();
             BoutonARepJ2 = new Button();
+            lbl_rep_j2 = new Label();
+            lbl_rep_j1 = new Label();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             groupBoxQuestions.SuspendLayout();
             groupBoxRepJ1.SuspendLayout();
@@ -62,7 +65,7 @@
             // label
             // 
             label.BackColor = Color.Transparent;
-            label.Font = new Font("Gill Sans Ultra Bold", 22F, FontStyle.Italic);
+            label.Font = new Font("Microsoft Sans Serif", 22F, FontStyle.Italic);
             label.Location = new Point(0, 8);
             label.Name = "label";
             label.Size = new Size(734, 74);
@@ -73,7 +76,7 @@
             // 
             // lblQuestion
             // 
-            lblQuestion.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblQuestion.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblQuestion.Location = new Point(0, -12);
             lblQuestion.Name = "lblQuestion";
             lblQuestion.Size = new Size(734, 85);
@@ -84,6 +87,7 @@
             // groupBoxQuestions
             // 
             groupBoxQuestions.BackColor = Color.Transparent;
+            groupBoxQuestions.Controls.Add(lbl_resultat);
             groupBoxQuestions.Controls.Add(nbquestion);
             groupBoxQuestions.Controls.Add(ReponseD);
             groupBoxQuestions.Controls.Add(ReponseC);
@@ -98,21 +102,34 @@
             groupBoxQuestions.TabIndex = 13;
             groupBoxQuestions.TabStop = false;
             // 
+            // lbl_resultat
+            // 
+            lbl_resultat.BackColor = Color.Transparent;
+            lbl_resultat.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
+            lbl_resultat.ForeColor = Color.Lime;
+            lbl_resultat.Location = new Point(225, 311);
+            lbl_resultat.Name = "lbl_resultat";
+            lbl_resultat.Size = new Size(263, 34);
+            lbl_resultat.TabIndex = 20;
+            lbl_resultat.Text = "✅ Bonne réponse";
+            lbl_resultat.TextAlign = ContentAlignment.MiddleCenter;
+            lbl_resultat.Visible = false;
+            // 
             // nbquestion
             // 
-            nbquestion.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic);
+            nbquestion.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
             nbquestion.ForeColor = Color.White;
-            nbquestion.Location = new Point(305, 320);
+            nbquestion.Location = new Point(158, 311);
             nbquestion.Name = "nbquestion";
-            nbquestion.Size = new Size(134, 22);
+            nbquestion.Size = new Size(415, 34);
             nbquestion.TabIndex = 17;
-            nbquestion.Text = "0/10";
+            nbquestion.Text = "Questions : 0/5";
             nbquestion.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ReponseD
             // 
             ReponseD.BackColor = Color.Purple;
-            ReponseD.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
+            ReponseD.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
             ReponseD.Location = new Point(375, 191);
             ReponseD.Name = "ReponseD";
             ReponseD.Size = new Size(347, 120);
@@ -123,7 +140,7 @@
             // ReponseC
             // 
             ReponseC.BackColor = Color.Fuchsia;
-            ReponseC.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
+            ReponseC.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
             ReponseC.Location = new Point(11, 191);
             ReponseC.Name = "ReponseC";
             ReponseC.Size = new Size(347, 120);
@@ -134,7 +151,7 @@
             // ReponseB
             // 
             ReponseB.BackColor = Color.FromArgb(255, 128, 255);
-            ReponseB.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
+            ReponseB.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
             ReponseB.Location = new Point(375, 60);
             ReponseB.Name = "ReponseB";
             ReponseB.Size = new Size(347, 120);
@@ -145,7 +162,7 @@
             // ReponseA
             // 
             ReponseA.BackColor = Color.FromArgb(255, 192, 255);
-            ReponseA.Font = new Font("MS Reference Sans Serif", 12F, FontStyle.Bold);
+            ReponseA.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
             ReponseA.ForeColor = Color.Black;
             ReponseA.Location = new Point(11, 60);
             ReponseA.Name = "ReponseA";
@@ -280,6 +297,30 @@
             BoutonARepJ2.UseVisualStyleBackColor = false;
             BoutonARepJ2.Click += BoutonARepJ2_Click;
             // 
+            // lbl_rep_j2
+            // 
+            lbl_rep_j2.BackColor = Color.Transparent;
+            lbl_rep_j2.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
+            lbl_rep_j2.ForeColor = Color.White;
+            lbl_rep_j2.Location = new Point(490, 678);
+            lbl_rep_j2.Name = "lbl_rep_j2";
+            lbl_rep_j2.Size = new Size(126, 31);
+            lbl_rep_j2.TabIndex = 18;
+            lbl_rep_j2.Text = "0/5";
+            lbl_rep_j2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lbl_rep_j1
+            // 
+            lbl_rep_j1.BackColor = Color.Transparent;
+            lbl_rep_j1.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
+            lbl_rep_j1.ForeColor = Color.White;
+            lbl_rep_j1.Location = new Point(119, 677);
+            lbl_rep_j1.Name = "lbl_rep_j1";
+            lbl_rep_j1.Size = new Size(126, 31);
+            lbl_rep_j1.TabIndex = 19;
+            lbl_rep_j1.Text = "0/5";
+            lbl_rep_j1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // Questions
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -287,6 +328,8 @@
             BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(734, 711);
+            Controls.Add(lbl_rep_j1);
+            Controls.Add(lbl_rep_j2);
             Controls.Add(groupBoxRepJ2);
             Controls.Add(groupBoxRepJ1);
             Controls.Add(groupBoxQuestions);
@@ -322,5 +365,8 @@
         private Button BoutonCRepJ1;
         private Button BoutonBRepJ1;
         private Button BoutonARepJ1;
+        private Label lbl_rep_j1;
+        private Label lbl_rep_j2;
+        private Label lbl_resultat;
     }
 }
