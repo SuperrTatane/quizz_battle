@@ -12,6 +12,7 @@ namespace lib_QuizzBattle
     public class ConnexionBattleQuizz
     {
         private MySqlConnection laConnection;
+        private string _chaineConnexion; 
 
         #region Constructeur.s
         /// <summary>
@@ -20,8 +21,8 @@ namespace lib_QuizzBattle
         /// <param name="infoConnexion">Nom de la clé dans App.config</param>
         public ConnexionBattleQuizz(string infoConnexion)
         {
-            string chaineConnexion = ConfigurationManager.ConnectionStrings[infoConnexion].ConnectionString;
-            laConnection = new MySqlConnection(chaineConnexion);
+            _chaineConnexion = ConfigurationManager.ConnectionStrings[infoConnexion].ConnectionString;
+            laConnection = new MySqlConnection(_chaineConnexion);
         }
         #endregion
 
@@ -47,10 +48,14 @@ namespace lib_QuizzBattle
         {
             try
             {
-                laConnection.Open();
+                if (laConnection.State != System.Data.ConnectionState.Open)
+                {
+                    laConnection = new MySqlConnection(_chaineConnexion);
+                    laConnection.Open();
+                }
                 return true;
             }
-            catch (MySqlException ex)
+            catch (MySqlException)
             {
                 return false;
             }
@@ -67,7 +72,7 @@ namespace lib_QuizzBattle
                 laConnection.Close();
                 return true;
             }
-            catch (MySqlException ex)
+            catch (MySqlException)
             {
                 return false;
             }

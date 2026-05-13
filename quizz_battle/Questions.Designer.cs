@@ -52,6 +52,7 @@
             BoutonARepJ2 = new Button();
             lbl_rep_j2 = new Label();
             lbl_rep_j1 = new Label();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             groupBoxQuestions.SuspendLayout();
             groupBoxRepJ1.SuspendLayout();
@@ -321,6 +322,20 @@
             lbl_rep_j1.Text = "0/5";
             lbl_rep_j1.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // button1
+            // 
+            button1.BackColor = Color.Transparent;
+            button1.BackgroundImage = Properties.Resources.btnQuitter;
+            button1.BackgroundImageLayout = ImageLayout.Stretch;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Location = new Point(660, -5);
+            button1.Name = "button1";
+            button1.Size = new Size(74, 77);
+            button1.TabIndex = 1001;
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
+            // 
             // Questions
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -328,13 +343,14 @@
             BackgroundImage = Properties.Resources.oil_spill_brick_wall_surface_texture;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(734, 711);
+            Controls.Add(button1);
             Controls.Add(lbl_rep_j1);
             Controls.Add(lbl_rep_j2);
             Controls.Add(groupBoxRepJ2);
             Controls.Add(groupBoxRepJ1);
             Controls.Add(groupBoxQuestions);
             Controls.Add(label);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.None;
             Name = "Questions";
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             groupBoxQuestions.ResumeLayout(false);
@@ -368,5 +384,6 @@
         private Label lbl_rep_j1;
         private Label lbl_rep_j2;
         private Label lbl_resultat;
+        private Button button1;
     }
 }

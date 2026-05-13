@@ -41,18 +41,41 @@ namespace quizz_battle
 
         private void MettreAJourAffichage()
         {
-            int questionActuelle = _tourJ1 ? _questionsJ1 + 1 : _questionsJ2 + 1;
-            nbquestion.Text = $"Questions : {questionActuelle}/5";
+            int questionActuelle;
+            if (_tourJ1)
+            {
+                questionActuelle = _questionsJ1 + 1;
+            }
+            else
+            {
+                questionActuelle = _questionsJ2 + 1;
+            }
+            nbquestion.Text = "Questions : " + questionActuelle + "/5";
 
-            BoutonARepJ1.Visible = _tourJ1;
-            BoutonBRepJ1.Visible = _tourJ1;
-            BoutonCRepJ1.Visible = _tourJ1;
-            BoutonDRepJ1.Visible = _tourJ1;
+            if (_tourJ1)
+            {
+                BoutonARepJ1.Visible = true;
+                BoutonBRepJ1.Visible = true;
+                BoutonCRepJ1.Visible = true;
+                BoutonDRepJ1.Visible = true;
 
-            BoutonARepJ2.Visible = !_tourJ1;
-            BoutonBRepJ2.Visible = !_tourJ1;
-            BoutonCRepJ2.Visible = !_tourJ1;
-            BoutonDRepJ2.Visible = !_tourJ1;
+                BoutonARepJ2.Visible = false;
+                BoutonBRepJ2.Visible = false;
+                BoutonCRepJ2.Visible = false;
+                BoutonDRepJ2.Visible = false;
+            }
+            else
+            {
+                BoutonARepJ1.Visible = false;
+                BoutonBRepJ1.Visible = false;
+                BoutonCRepJ1.Visible = false;
+                BoutonDRepJ1.Visible = false;
+
+                BoutonARepJ2.Visible = true;
+                BoutonBRepJ2.Visible = true;
+                BoutonCRepJ2.Visible = true;
+                BoutonDRepJ2.Visible = true;
+            }
         }
 
         private void ChargerQuestion()
@@ -197,20 +220,59 @@ namespace quizz_battle
                 joueurCRUD.EnregistrerDefaite(_joueur2.Id);
             }
 
-            MessageBox.Show(message, "Fin de partie", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            this.Close();
+            FinJeu finJeu = new FinJeu(idVainqueur, _joueur1, _joueur2);
+            finJeu.Show();
+            this.Hide();
         }
 
+        #region Bouton rep 
         // Boutons J1
-        private void BoutonARepJ1_Click(object sender, EventArgs e) => VerifierReponse(0);
-        private void BoutonBRepJ1_Click(object sender, EventArgs e) => VerifierReponse(1);
-        private void BoutonCRepJ1_Click(object sender, EventArgs e) => VerifierReponse(2);
-        private void BoutonDRepJ1_Click(object sender, EventArgs e) => VerifierReponse(3);
+        private void BoutonARepJ1_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(0);
+        }
+
+        private void BoutonBRepJ1_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(1);
+        }
+
+        private void BoutonCRepJ1_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(2);
+        }
+
+        private void BoutonDRepJ1_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(3);
+        }
 
         // Boutons J2
-        private void BoutonARepJ2_Click(object sender, EventArgs e) => VerifierReponse(0);
-        private void BoutonBRepJ2_Click(object sender, EventArgs e) => VerifierReponse(1);
-        private void BoutonCRepJ2_Click(object sender, EventArgs e) => VerifierReponse(2);
-        private void BoutonDRepJ2_Click(object sender, EventArgs e) => VerifierReponse(3);
+        private void BoutonARepJ2_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(0);
+        }
+
+        private void BoutonBRepJ2_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(1);
+        }
+
+        private void BoutonCRepJ2_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(2);
+        }
+
+        private void BoutonDRepJ2_Click(object sender, EventArgs e)
+        {
+            VerifierReponse(3);
+
+        }
+        #endregion
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

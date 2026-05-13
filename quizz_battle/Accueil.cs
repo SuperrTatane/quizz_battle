@@ -54,7 +54,7 @@ namespace quizz_battle
             {
                 MessageBox.Show("Veuillez choisir un thème");
             }
-            
+
         }
 
         private void BoutonMoyen_Click(object sender, EventArgs e)
@@ -88,5 +88,6 @@ namespace quizz_battle
                 MessageBox.Show("Veuillez choisir un thème");
             }
         }
+
     }
 }
