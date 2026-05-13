@@ -20,9 +20,6 @@ namespace lib_QuizzBattle
 
         #region Requêtes LMD
 
-        /// <summary>
-        /// Associer une réponse à une question
-        /// </summary>
         public void AjouterResponseQuestion(int idQuestion, int idReponse, bool bonneReponse, out bool resultat, out int codeErreur)
         {
             resultat = true;
@@ -37,18 +34,15 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@idReponse", idReponse);
                 laCommande.Parameters.AddWithValue("@bonneReponse", bonneReponse ? 1 : 0);
                 laCommande.ExecuteNonQuery();
-                Deconnexion();
             }
             catch (MySqlException ex)
             {
                 resultat = false;
                 codeErreur = ex.Number;
             }
+            finally { Deconnexion(); }
         }
 
-        /// <summary>
-        /// Supprimer l'association entre une question et une réponse
-        /// </summary>
         public bool SupprimerResponseQuestion(int idQuestion, int idReponse)
         {
             int nbLignes = 0;
@@ -61,18 +55,15 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
                 laCommande.Parameters.AddWithValue("@idReponse", idReponse);
                 nbLignes = laCommande.ExecuteNonQuery();
-                Deconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { Deconnexion(); }
             return nbLignes > 0;
         }
 
-        /// <summary>
-        /// Supprimer toutes les réponses associées à une question
-        /// </summary>
         public bool SupprimerReponsesDeLaQuestion(int idQuestion)
         {
             int nbLignes = 0;
@@ -84,18 +75,15 @@ namespace lib_QuizzBattle
                     "DELETE FROM reponse_question WHERE idQuestion = @idQuestion;";
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
                 nbLignes = laCommande.ExecuteNonQuery();
-                Deconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { Deconnexion(); }
             return nbLignes > 0;
         }
 
-        /// <summary>
-        /// Modifier le statut bonneReponse d'une association
-        /// </summary>
         public bool ModifierBonneReponse(int idQuestion, int idReponse, bool bonneReponse)
         {
             int nbLignes = 0;
@@ -110,12 +98,12 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
                 laCommande.Parameters.AddWithValue("@idReponse", idReponse);
                 nbLignes = laCommande.ExecuteNonQuery();
-                Deconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { Deconnexion(); }
             return nbLignes > 0;
         }
 
@@ -123,9 +111,6 @@ namespace lib_QuizzBattle
 
         #region Requêtes LID
 
-        /// <summary>
-        /// Récupérer l'id de la bonne réponse d'une question (-1 si non trouvée)
-        /// </summary>
         public int GetIdBonneReponse(int idQuestion)
         {
             try
@@ -135,9 +120,14 @@ namespace lib_QuizzBattle
                 laCommande.CommandText =
                     "SELECT idReponse FROM reponse_question WHERE idQuestion = @idQuestion AND bonneReponse = 1;";
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 if (reader.Read())
-                    return reader.GetInt32(0);
+                {
+                    int id = reader.GetInt32(0);
+                    reader.Close();
+                    return id;
+                }
+                reader.Close();
             }
             catch (MySqlException) { }
             finally { Deconnexion(); }

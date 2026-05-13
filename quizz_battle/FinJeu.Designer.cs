@@ -30,12 +30,13 @@
         {
             VICTOIREJOUEUR = new Label();
             lblPerdant = new Label();
+            btn_restart = new Button();
             SuspendLayout();
             // 
             // VICTOIREJOUEUR
             // 
             VICTOIREJOUEUR.BackColor = Color.Transparent;
-            VICTOIREJOUEUR.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic);
+            VICTOIREJOUEUR.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
             VICTOIREJOUEUR.Location = new Point(12, 97);
             VICTOIREJOUEUR.Name = "VICTOIREJOUEUR";
             VICTOIREJOUEUR.Size = new Size(251, 84);
@@ -45,12 +46,25 @@
             // lblPerdant
             // 
             lblPerdant.BackColor = Color.Transparent;
-            lblPerdant.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic);
+            lblPerdant.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic);
             lblPerdant.Location = new Point(349, 361);
             lblPerdant.Name = "lblPerdant";
             lblPerdant.Size = new Size(220, 136);
             lblPerdant.TabIndex = 1;
             lblPerdant.Text = "nt zinc";
+            // 
+            // btn_restart
+            // 
+            btn_restart.BackColor = Color.Transparent;
+            btn_restart.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Italic);
+            btn_restart.Location = new Point(12, 459);
+            btn_restart.Margin = new Padding(3, 2, 3, 2);
+            btn_restart.Name = "btn_restart";
+            btn_restart.Size = new Size(264, 66);
+            btn_restart.TabIndex = 2;
+            btn_restart.Text = "Recommencer";
+            btn_restart.UseVisualStyleBackColor = true;
+            btn_restart.Click += btn_restart_Click;
             // 
             // FinJeu
             // 
@@ -59,11 +73,13 @@
             BackgroundImage = Properties.Resources.main_tenant_trophee_coupe_du_vainqueur;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(581, 536);
+            Controls.Add(btn_restart);
             Controls.Add(lblPerdant);
             Controls.Add(VICTOIREJOUEUR);
             DoubleBuffered = true;
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.None;
             Name = "FinJeu";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Victoire";
             ResumeLayout(false);
         }
@@ -72,5 +88,6 @@
 
         private Label VICTOIREJOUEUR;
         private Label lblPerdant;
+        private Button btn_restart;
     }
 }

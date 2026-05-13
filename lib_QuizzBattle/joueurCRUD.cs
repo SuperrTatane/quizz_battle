@@ -42,13 +42,13 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@nbVictoires", unJoueur.NbVictoires);
                 laCommande.Parameters.AddWithValue("@nbPartiesJouees", unJoueur.NbPartiesJouees);
                 laCommande.ExecuteNonQuery();
-                JoueurDeconnexion();
             }
             catch (MySqlException ex)
             {
                 resultat = false;
                 codeErreur = ex.Number;
             }
+            finally { JoueurDeconnexion(); }
         }
 
         /// <summary>
@@ -64,17 +64,17 @@ namespace lib_QuizzBattle
                 laCommande.CommandText = "DELETE FROM joueur WHERE idJoueur = @id;";
                 laCommande.Parameters.AddWithValue("@id", unJoueur.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                JoueurDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { JoueurDeconnexion(); }
             return nbLignes > 0;
         }
 
         /// <summary>
-        /// Modifier le pseudo d'un joueur
+        /// Modifier un joueur existant
         /// </summary>
         public bool ModifierJoueur(joueur unJoueur)
         {
@@ -91,12 +91,12 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@nbPartiesJouees", unJoueur.NbPartiesJouees);
                 laCommande.Parameters.AddWithValue("@id", unJoueur.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                JoueurDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { JoueurDeconnexion(); }
             return nbLignes > 0;
         }
 
@@ -115,12 +115,12 @@ namespace lib_QuizzBattle
                     "nbPartiesJouees = nbPartiesJouees + 1 WHERE idJoueur = @id;";
                 laCommande.Parameters.AddWithValue("@id", idJoueur);
                 nbLignes = laCommande.ExecuteNonQuery();
-                JoueurDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { JoueurDeconnexion(); }
             return nbLignes > 0;
         }
 
@@ -138,12 +138,12 @@ namespace lib_QuizzBattle
                     "UPDATE joueur SET nbPartiesJouees = nbPartiesJouees + 1 WHERE idJoueur = @id;";
                 laCommande.Parameters.AddWithValue("@id", idJoueur);
                 nbLignes = laCommande.ExecuteNonQuery();
-                JoueurDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { JoueurDeconnexion(); }
             return nbLignes > 0;
         }
 
@@ -162,7 +162,7 @@ namespace lib_QuizzBattle
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
                 laCommande.CommandText = "SELECT * FROM joueur WHERE idJoueur = @id;";
                 laCommande.Parameters.AddWithValue("@id", id);
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 if (reader.Read())
                     return new joueur(
                         reader.GetInt32(0),
@@ -187,7 +187,7 @@ namespace lib_QuizzBattle
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
                 laCommande.CommandText = "SELECT * FROM joueur WHERE pseudo = @pseudo;";
                 laCommande.Parameters.AddWithValue("@pseudo", pseudo);
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 if (reader.Read())
                     return new joueur(
                         reader.GetInt32(0),
@@ -206,13 +206,13 @@ namespace lib_QuizzBattle
         /// </summary>
         public List<joueur> GetAllJoueurs()
         {
-            var liste = new List<joueur>();
+            List<joueur> liste = new List<joueur>();
             try
             {
                 JoueurConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
                 laCommande.CommandText = "SELECT * FROM joueur;";
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 while (reader.Read())
                     liste.Add(new joueur(
                         reader.GetInt32(0),
@@ -231,13 +231,13 @@ namespace lib_QuizzBattle
         /// </summary>
         public List<joueur> GetClassement()
         {
-            var liste = new List<joueur>();
+            List<joueur> liste = new List<joueur>();
             try
             {
                 JoueurConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
                 laCommande.CommandText = "SELECT * FROM joueur ORDER BY nbVictoires DESC;";
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 while (reader.Read())
                     liste.Add(new joueur(
                         reader.GetInt32(0),

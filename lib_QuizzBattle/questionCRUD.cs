@@ -1,4 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 
 namespace lib_QuizzBattle
@@ -12,27 +13,18 @@ namespace lib_QuizzBattle
         private ConnexionBattleQuizz laConnexion;
         private MySqlCommand laCommande;
 
-        /// <summary>
-        /// Création de la connexion avec la base
-        /// </summary>
         public QuestionCRUD(string infoConnexion)
         {
             laConnexion = new ConnexionBattleQuizz(infoConnexion);
         }
 
         #region Gestion de la Connexion
-
         private bool QuestionConnexion() => laConnexion.OuvrirConnexion();
-
         private bool QuestionDeconnexion() => laConnexion.FermerConnexion();
-
         #endregion
 
-        #region Requêtes LMD (Manipulation de Données)
+        #region Requêtes LMD
 
-        /// <summary>
-        /// Ajouter une question dans la base
-        /// </summary>
         public void AjouterQuestion(question uneQuestion, out bool resultat, out int codeErreur)
         {
             resultat = true;
@@ -46,42 +38,34 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
                 laCommande.Parameters.AddWithValue("@niveauDifficulte", uneQuestion.NiveauDifficulte);
                 laCommande.ExecuteNonQuery();
-                QuestionDeconnexion();
             }
             catch (MySqlException ex)
             {
                 resultat = false;
                 codeErreur = ex.Number;
             }
+            finally { QuestionDeconnexion(); }
         }
 
-        /// <summary>
-        /// Supprimer une question dans la base de données
-        /// CORRECTIONS : nom de méthode (SupprimerAlbum → SupprimerQuestion)
-        ///               et nom de colonne (QuestionID → idQuestion)
-        /// </summary>
         public bool SupprimerQuestion(question uneQuestion)
         {
-            int nbLignes = 0; // CORRECTION : déclaré avant le try pour être accessible après
+            int nbLignes = 0;
             try
             {
                 QuestionConnexion();
                 laCommande = laConnexion.getLaConnexion().CreateCommand();
-                laCommande.CommandText = "DELETE FROM question WHERE idQuestion = @id;"; // CORRECTION : idQuestion
+                laCommande.CommandText = "DELETE FROM question WHERE idQuestion = @id;";
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                QuestionDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { QuestionDeconnexion(); }
             return nbLignes > 0;
         }
 
-        /// <summary>
-        /// Modifier une question existante dans la base
-        /// </summary>
         public bool ModifierQuestion(question uneQuestion)
         {
             int nbLignes = 0;
@@ -94,26 +78,21 @@ namespace lib_QuizzBattle
                                          "WHERE idQuestion = @id;";
                 laCommande.Parameters.AddWithValue("@libelle", uneQuestion.Libelle);
                 laCommande.Parameters.AddWithValue("@niveau", uneQuestion.NiveauDifficulte);
-
                 laCommande.Parameters.AddWithValue("@id", uneQuestion.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                QuestionDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { QuestionDeconnexion(); }
             return nbLignes > 0;
         }
 
         #endregion
 
-        #region Requêtes LID (Interrogation de Données)
+        #region Requêtes LID
 
-        /// <summary>
-        /// Récupérer une question aléatoire en 
-        /// fonction de la difficulte et du theme
-        /// </summary>
         public question GetQuestionAleatoire(int idTheme, string difficulte)
         {
             try
@@ -127,18 +106,23 @@ namespace lib_QuizzBattle
                     "ORDER BY RAND() LIMIT 1;";
                 laCommande.Parameters.AddWithValue("@idTheme", idTheme);
                 laCommande.Parameters.AddWithValue("@difficulte", difficulte);
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 if (reader.Read())
-                    return new question(
+                {
+                    question q = new question(
                         reader.GetInt32(0),
                         reader.GetString(1),
-                        reader.GetString(2));
+                        reader.GetString(2)
+                    );
+                    reader.Close();
+                    return q;
+                }
+                reader.Close();
             }
-            catch (MySqlException ex) 
+            catch (MySqlException ex)
             {
                 Console.WriteLine(ex.Message);
             }
-
             finally { QuestionDeconnexion(); }
             return null;
         }

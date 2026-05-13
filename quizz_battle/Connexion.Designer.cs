@@ -41,7 +41,7 @@
             // 
             ConnexionValider.BackColor = Color.Transparent;
             ConnexionValider.Enabled = false;
-            ConnexionValider.Font = new Font("Gill Sans Ultra Bold", 16F, FontStyle.Italic);
+            ConnexionValider.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Italic);
             ConnexionValider.Location = new Point(103, 233);
             ConnexionValider.Margin = new Padding(3, 2, 3, 2);
             ConnexionValider.Name = "ConnexionValider";
@@ -53,18 +53,18 @@
             // 
             // ConnexionJ1
             // 
-            ConnexionJ1.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            ConnexionJ1.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Italic);
             ConnexionJ1.Location = new Point(103, 178);
             ConnexionJ1.Name = "ConnexionJ1";
             ConnexionJ1.PlaceholderText = "           Ex : Victor";
-            ConnexionJ1.Size = new Size(231, 27);
+            ConnexionJ1.Size = new Size(231, 26);
             ConnexionJ1.TabIndex = 1;
             ConnexionJ1.TextChanged += ConnexionJ1_TextChanged;
             // 
             // label1
             // 
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label1.Location = new Point(-1, 9);
             label1.Name = "label1";
             label1.Size = new Size(800, 74);
@@ -74,18 +74,18 @@
             // 
             // ConnexionJ2
             // 
-            ConnexionJ2.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            ConnexionJ2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Italic);
             ConnexionJ2.Location = new Point(457, 178);
             ConnexionJ2.Name = "ConnexionJ2";
             ConnexionJ2.PlaceholderText = "           Ex : Jean";
-            ConnexionJ2.Size = new Size(231, 27);
+            ConnexionJ2.Size = new Size(231, 26);
             ConnexionJ2.TabIndex = 4;
             ConnexionJ2.TextChanged += ConnexionJ2_TextChanged;
             // 
             // label2
             // 
             label2.BackColor = Color.Transparent;
-            label2.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            label2.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Italic);
             label2.ForeColor = SystemColors.ButtonFace;
             label2.Location = new Point(103, 149);
             label2.Name = "label2";
@@ -97,7 +97,7 @@
             // label3
             // 
             label3.BackColor = Color.Transparent;
-            label3.Font = new Font("Gill Sans Ultra Bold", 12F, FontStyle.Italic);
+            label3.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Italic);
             label3.ForeColor = SystemColors.ButtonHighlight;
             label3.Location = new Point(457, 149);
             label3.Name = "label3";
@@ -135,7 +135,7 @@
             Controls.Add(label1);
             Controls.Add(ConnexionJ1);
             Controls.Add(ConnexionValider);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(3, 2, 3, 2);
             Name = "Connexion";
             StartPosition = FormStartPosition.CenterScreen;

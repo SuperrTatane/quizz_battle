@@ -63,7 +63,7 @@
             groupBoxStats.BackColor = Color.Transparent;
             groupBoxStats.Controls.Add(groupBoxStatsJ2);
             groupBoxStats.Controls.Add(groupBoxStatsJ1);
-            groupBoxStats.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBoxStats.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Italic);
             groupBoxStats.ForeColor = SystemColors.ButtonHighlight;
             groupBoxStats.Location = new Point(11, 96);
             groupBoxStats.Name = "groupBoxStats";
@@ -91,60 +91,60 @@
             // nbDefaiteJ2
             // 
             nbDefaiteJ2.AutoSize = true;
-            nbDefaiteJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbDefaiteJ2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             nbDefaiteJ2.Location = new Point(116, 238);
             nbDefaiteJ2.Name = "nbDefaiteJ2";
-            nbDefaiteJ2.Size = new Size(17, 18);
+            nbDefaiteJ2.Size = new Size(25, 13);
             nbDefaiteJ2.TabIndex = 11;
             nbDefaiteJ2.Text = "///";
             // 
             // nbVictoireJ2
             // 
             nbVictoireJ2.AutoSize = true;
-            nbVictoireJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbVictoireJ2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             nbVictoireJ2.Location = new Point(116, 142);
             nbVictoireJ2.Name = "nbVictoireJ2";
-            nbVictoireJ2.Size = new Size(20, 18);
+            nbVictoireJ2.Size = new Size(31, 13);
             nbVictoireJ2.TabIndex = 10;
             nbVictoireJ2.Text = "////";
             // 
             // PseudoJ2
             // 
             PseudoJ2.AutoSize = true;
-            PseudoJ2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            PseudoJ2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             PseudoJ2.Location = new Point(116, 52);
             PseudoJ2.Name = "PseudoJ2";
-            PseudoJ2.Size = new Size(17, 18);
+            PseudoJ2.Size = new Size(25, 13);
             PseudoJ2.TabIndex = 9;
             PseudoJ2.Text = "///";
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label8.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             label8.Location = new Point(9, 238);
             label8.Name = "label8";
-            label8.Size = new Size(77, 18);
+            label8.Size = new Size(62, 13);
             label8.TabIndex = 8;
             label8.Text = "Défaite(s)";
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label9.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             label9.Location = new Point(6, 142);
             label9.Name = "label9";
-            label9.Size = new Size(80, 18);
+            label9.Size = new Size(64, 13);
             label9.TabIndex = 7;
             label9.Text = "Victoire(s)";
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label10.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             label10.Location = new Point(28, 52);
             label10.Name = "label10";
-            label10.Size = new Size(58, 18);
+            label10.Size = new Size(49, 13);
             label10.TabIndex = 6;
             label10.Text = "Pseudo";
             // 
@@ -167,60 +167,60 @@
             // nbDefaiteJ1
             // 
             nbDefaiteJ1.AutoSize = true;
-            nbDefaiteJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbDefaiteJ1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             nbDefaiteJ1.Location = new Point(116, 196);
             nbDefaiteJ1.Name = "nbDefaiteJ1";
-            nbDefaiteJ1.Size = new Size(17, 18);
+            nbDefaiteJ1.Size = new Size(25, 13);
             nbDefaiteJ1.TabIndex = 5;
             nbDefaiteJ1.Text = "///";
             // 
             // nbVictoireJ1
             // 
             nbVictoireJ1.AutoSize = true;
-            nbVictoireJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            nbVictoireJ1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             nbVictoireJ1.Location = new Point(119, 122);
             nbVictoireJ1.Name = "nbVictoireJ1";
-            nbVictoireJ1.Size = new Size(20, 18);
+            nbVictoireJ1.Size = new Size(31, 13);
             nbVictoireJ1.TabIndex = 4;
             nbVictoireJ1.Text = "////";
             // 
             // PseudoJ1
             // 
             PseudoJ1.AutoSize = true;
-            PseudoJ1.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            PseudoJ1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             PseudoJ1.Location = new Point(116, 42);
             PseudoJ1.Name = "PseudoJ1";
-            PseudoJ1.Size = new Size(17, 18);
+            PseudoJ1.Size = new Size(25, 13);
             PseudoJ1.TabIndex = 3;
             PseudoJ1.Text = "///";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label4.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic);
             label4.Location = new Point(9, 196);
             label4.Name = "label4";
-            label4.Size = new Size(77, 18);
+            label4.Size = new Size(62, 13);
             label4.TabIndex = 2;
             label4.Text = "Défaite(s)";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label3.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             label3.Location = new Point(9, 122);
             label3.Name = "label3";
-            label3.Size = new Size(80, 18);
+            label3.Size = new Size(64, 13);
             label3.TabIndex = 1;
             label3.Text = "Victoire(s)";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Gill Sans Ultra Bold", 8F, FontStyle.Italic);
+            label2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             label2.Location = new Point(28, 42);
             label2.Name = "label2";
-            label2.Size = new Size(58, 18);
+            label2.Size = new Size(49, 13);
             label2.TabIndex = 0;
             label2.Text = "Pseudo";
             // 
@@ -230,7 +230,7 @@
             groupBox1.Controls.Add(BoutonMoyen);
             groupBox1.Controls.Add(BoutonFacile);
             groupBox1.Controls.Add(BoutonDifficile);
-            groupBox1.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBox1.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Italic);
             groupBox1.ForeColor = SystemColors.ButtonHighlight;
             groupBox1.Location = new Point(370, 184);
             groupBox1.Name = "groupBox1";
@@ -242,7 +242,7 @@
             // BoutonMoyen
             // 
             BoutonMoyen.BackColor = Color.Fuchsia;
-            BoutonMoyen.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonMoyen.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Italic);
             BoutonMoyen.ForeColor = SystemColors.ButtonHighlight;
             BoutonMoyen.Location = new Point(6, 194);
             BoutonMoyen.Name = "BoutonMoyen";
@@ -255,7 +255,7 @@
             // BoutonFacile
             // 
             BoutonFacile.BackColor = Color.FromArgb(255, 128, 255);
-            BoutonFacile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonFacile.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Italic);
             BoutonFacile.ForeColor = SystemColors.ButtonHighlight;
             BoutonFacile.Location = new Point(6, 22);
             BoutonFacile.Name = "BoutonFacile";
@@ -268,7 +268,7 @@
             // BoutonDifficile
             // 
             BoutonDifficile.BackColor = Color.Purple;
-            BoutonDifficile.Font = new Font("Gill Sans Ultra Bold", 24F, FontStyle.Italic);
+            BoutonDifficile.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Italic);
             BoutonDifficile.ForeColor = SystemColors.ButtonHighlight;
             BoutonDifficile.Location = new Point(6, 362);
             BoutonDifficile.Name = "BoutonDifficile";
@@ -296,7 +296,7 @@
             // 
             groupBoxTheme.BackColor = Color.Transparent;
             groupBoxTheme.Controls.Add(comboBox1);
-            groupBoxTheme.Font = new Font("Gill Sans Ultra Bold", 10F, FontStyle.Italic);
+            groupBoxTheme.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Italic);
             groupBoxTheme.ForeColor = SystemColors.ButtonHighlight;
             groupBoxTheme.Location = new Point(370, 96);
             groupBoxTheme.Name = "groupBoxTheme";
@@ -310,13 +310,13 @@
             comboBox1.FormattingEnabled = true;
             comboBox1.Location = new Point(9, 30);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(332, 27);
+            comboBox1.Size = new Size(332, 24);
             comboBox1.TabIndex = 0;
             // 
             // label
             // 
             label.BackColor = Color.Transparent;
-            label.Font = new Font("Gill Sans Ultra Bold", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            label.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label.ForeColor = SystemColors.ActiveCaptionText;
             label.Location = new Point(0, 9);
             label.Name = "label";
@@ -339,7 +339,7 @@
             Controls.Add(groupBoxStats);
             Controls.Add(groupBox1);
             ForeColor = SystemColors.ControlText;
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.None;
             Name = "Accueil";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Accueil";

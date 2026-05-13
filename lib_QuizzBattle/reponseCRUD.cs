@@ -3,10 +3,6 @@ using System.Collections.Generic;
 
 namespace lib_QuizzBattle
 {
-    /// <summary>
-    /// Classe permettant de gérer les accès à la base de données
-    /// concernant les réponses
-    /// </summary>
     public class ReponseCRUD
     {
         private ConnexionBattleQuizz laConnexion;
@@ -24,9 +20,6 @@ namespace lib_QuizzBattle
 
         #region Requêtes LMD
 
-        /// <summary>
-        /// Ajouter une réponse dans la base
-        /// </summary>
         public void AjouterReponse(reponse uneReponse, out bool resultat, out int codeErreur)
         {
             resultat = true;
@@ -39,18 +32,15 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@id", uneReponse.Id);
                 laCommande.Parameters.AddWithValue("@libelle", uneReponse.Libelle);
                 laCommande.ExecuteNonQuery();
-                ReponseDeconnexion();
             }
             catch (MySqlException ex)
             {
                 resultat = false;
                 codeErreur = ex.Number;
             }
+            finally { ReponseDeconnexion(); }
         }
 
-        /// <summary>
-        /// Supprimer une réponse dans la base
-        /// </summary>
         public bool SupprimerReponse(reponse uneReponse)
         {
             int nbLignes = 0;
@@ -61,18 +51,15 @@ namespace lib_QuizzBattle
                 laCommande.CommandText = "DELETE FROM reponse WHERE idReponse = @id;";
                 laCommande.Parameters.AddWithValue("@id", uneReponse.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                ReponseDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { ReponseDeconnexion(); }
             return nbLignes > 0;
         }
 
-        /// <summary>
-        /// Modifier une réponse existante
-        /// </summary>
         public bool ModifierReponse(reponse uneReponse)
         {
             int nbLignes = 0;
@@ -84,12 +71,12 @@ namespace lib_QuizzBattle
                 laCommande.Parameters.AddWithValue("@libelle", uneReponse.Libelle);
                 laCommande.Parameters.AddWithValue("@id", uneReponse.Id);
                 nbLignes = laCommande.ExecuteNonQuery();
-                ReponseDeconnexion();
             }
             catch (MySqlException)
             {
                 return false;
             }
+            finally { ReponseDeconnexion(); }
             return nbLignes > 0;
         }
 
@@ -97,12 +84,9 @@ namespace lib_QuizzBattle
 
         #region Requêtes LID
 
-        /// <summary>
-        /// Récupérer les réponses d'une question
-        /// </summary>
         public List<reponse> GetReponsesByQuestion(int idQuestion)
         {
-            var liste = new List<reponse>();
+            List<reponse> liste = new List<reponse>();
             try
             {
                 ReponseConnexion();
@@ -112,12 +96,12 @@ namespace lib_QuizzBattle
                     "INNER JOIN reponse_question rq ON r.idReponse = rq.idReponse " +
                     "WHERE rq.idQuestion = @idQuestion;";
                 laCommande.Parameters.AddWithValue("@idQuestion", idQuestion);
-                using var reader = laCommande.ExecuteReader();
+                MySqlDataReader reader = laCommande.ExecuteReader();
                 while (reader.Read())
                     liste.Add(new reponse(reader.GetInt32(0), reader.GetString(1)));
+                reader.Close();
             }
-            catch (MySqlException) {
-            }
+            catch (MySqlException) { }
             finally { ReponseDeconnexion(); }
             return liste;
         }
