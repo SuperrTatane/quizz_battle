@@ -69,19 +69,6 @@ Il faut Visual Studio avec la charge de travail .NET Desktop, et un serveur MySQ
 
 3. Restaurer les paquets NuGet (`MySql.Data` 9.6.0) puis lancer le projet `quizz_battle`.
 
-## Ce que ce projet m'a appris
-
-La programmation orientée objet appliquée pour de vrai : une classe par entité, un CRUD par entité, et une interface qui ne connaît que ces objets. C'est aussi le projet où j'ai compris l'intérêt de séparer la couche d'accès aux données du reste, et où j'ai pris l'habitude des requêtes paramétrées.
-
-Côté travail à deux, nous nous sommes répartis le travail par couche et avons utilisé Git pour fusionner nos avancées. J'ai développé la bibliothèque `lib_QuizzBattle` dans son intégralité, ainsi que les écrans de connexion, d'accueil, de déroulement de partie et de fin de jeu.
-
-## Limites connues
-
-- Les méthodes `AjouterQuestion` et `ModifierQuestion` de `questionCRUD` référencent un paramètre `@duree` qui n'est jamais renseigné : elles échouent à l'exécution.
-- Le formulaire `admin` existe dans le concepteur mais n'a aucun code derrière lui et n'est ouvert depuis nulle part.
-- Il n'y a pas d'authentification : la saisie d'un pseudo suffit, sans mot de passe.
-- Le script de création de la base n'est pas versionné dans le dépôt.
-
 ## Licence
 
 Projet réalisé dans un cadre scolaire, à des fins d'apprentissage.
